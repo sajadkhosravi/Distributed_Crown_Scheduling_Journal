@@ -32,9 +32,10 @@ class ECC:
         self.download_bandwidth_cloud = resources["communication_resources"]["download_bandwidth_cloud"]
         # =================================================
 
-    def add_node(self, layer, name, spec):
-        first_available_id = len(self.nodes)
-        node = Node(first_available_id, name, layer, self.layers.index(layer), spec)
+    def add_node(self, layer, node):
+        node.id = len(self.nodes)
+        node.layer = layer
+        node.layer_idx = self.layers.index(layer)
         self.nodes.append(node)
         self.nodes_layers_mapping[layer].append(node.id)
 

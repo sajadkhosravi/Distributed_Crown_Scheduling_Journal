@@ -299,16 +299,6 @@ class RelaxedOptimizer(Optimizer):
                     name="constraint_same_node_edge_mapping_{0}_{1}_{2}_{3}".format(u, u, r, s)
                 )
 
-        # Objective function: energy
-        # objective = grb.quicksum(
-        #     self.get_base_power(u) * self.deadline * self.z_vars[u] for u in self.set_U) + grb.quicksum(
-        #     self.get_task_energy(u, self.cores[u], i, self.workloads[j], self.max_widths[j], self.task_types[j], k) *
-        #     self.x_vars[u, i, j, k] for u in self.set_U for i in self.sets_I[u] for j in self.set_J for k in
-        #     self.sets_K[u]) + grb.quicksum(
-        #     self.get_comm_energy(u, v, self.edge_weights[(r, s)]) * self.y_vars[u, v, r, s] for u, v in
-        #     self.network_links for r, s in self.edges) + grb.quicksum(
-        #     self.y_vars[u, v, r, s] * 100 for u in self.set_U for v in self.set_U for r, s in self.edges)
-
         objective = grb.quicksum(
             self.ecc.nodes[u].get_base_power() * self.deadline * self.z_vars[u] for u in self.set_U)
         objective += grb.quicksum(
@@ -341,7 +331,7 @@ class RelaxedOptimizer(Optimizer):
             "opt_time": optimization_time
         }
 
-    def get_results(self, status, time):
+    def get_results(self, status, opt_time):
         num_nodes = self.ecc.get_num_nodes()
         timeout = False
         infeasible = False
@@ -475,7 +465,7 @@ class RelaxedOptimizer(Optimizer):
                                                  ]
 
             time_df = pd.DataFrame({
-                "time": [time],
+                "time": [opt_time],
                 "status": [status.value],
                 "objective_value": [self.opt_model.objVal]
             })

@@ -15,7 +15,7 @@ class StrictOptimizer(Optimizer):
         self.opt_model.setParam('TimeLimit', timeout)
         # =================================================
 
-    def optimize(self):
+    def initialize_variables(self, x_val_df=pd.DataFrame(), y_val_df=pd.DataFrame(), z_val_df=pd.DataFrame()):
         num_nodes = self.ecc.get_num_nodes()
         self.set_U = range(0, num_nodes)
         self.sets_I = [range(1, node.num_core_groups + 1) for node in self.ecc.nodes]
@@ -36,6 +36,28 @@ class StrictOptimizer(Optimizer):
         # z_u = 1 iff node u must be active, i.e. if at least one task is mapped to node u
         self.z_vars = {(u): self.opt_model.addVar(vtype=grb.GRB.BINARY, name="z_{0}".format(u)) for u in self.set_U}
 
+
+
+        # Set extracted values from previous step for variables
+        for x_val_df_row in x_val_df.iterrows():
+            row = x_val_df_row[1]
+            if int(row["solution_value"]) == 1:
+                self.x_vars[int(row["node"]), int(row["group"]), int(row["task"]), int(row["frequency"])].lb = 1
+                self.x_vars[int(row["node"]), int(row["group"]), int(row["task"]), int(row["frequency"])].ub = 1
+
+        for y_val_df_row in y_val_df.iterrows():
+            row = y_val_df_row[1]
+            if int(row["solution_value"]) == 1:
+                self.y_vars[int(row["link_source"]), int(row["link_target"]), int(row["edge_source"]), int(row["edge_target"])].lb = 1
+                self.y_vars[int(row["link_source"]), int(row["link_target"]), int(row["edge_source"]), int(row["edge_target"])].ub = 1
+
+        for node_idx in range(len(z_val_df)):
+            if int(z_val_df.loc[node_idx]["solution_value"]) == 1:
+                self.z_vars[node_idx].lb = 1
+                self.z_vars[node_idx].ub = 1
+
+
+    def optimize(self):
         current_device_idx = 0
         devices = self.ecc.get_node_ids_by_layer("DEVICE")
         for source_task in self.task_graph.source_tasks:
@@ -243,7 +265,7 @@ class StrictOptimizer(Optimizer):
             "opt_time": optimization_time
         }
 
-    def get_results(self, status, time):
+    def get_results(self, status, opt_time):
         num_nodes = self.ecc.get_num_nodes()
         timeout = False
         infeasible = False
@@ -377,13 +399,14 @@ class StrictOptimizer(Optimizer):
                                                  ]
 
             time_df = pd.DataFrame({
-                "time": [time],
+                "time": [opt_time],
                 "status": [status.value],
                 "objective_value": [self.opt_model.objVal]
             })
             return {
                 "status": status,
                 "mapping_df": mapping_df,
+                "links_mapping_df": y_df,
                 "nodes_energy_df": nodes_energy_df,
                 "overall_energy_df": overall_energy_df,
                 "task_mapping_output_df": task_mapping_output_df,

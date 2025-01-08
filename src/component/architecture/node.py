@@ -1,7 +1,7 @@
 import math
 
 class Node:
-    def __init__(self, n_id, name, layer, layer_idx, spec):
+    def __init__(self, n_id=-1, name="", layer="", layer_idx=-1, spec=None):
         self.id = n_id
         self.name = name
         self.type = spec["type"]
@@ -12,7 +12,7 @@ class Node:
         self.execution_time_multipliers = spec["execution_time_multipliers"]
         self.frequencies = spec["frequencies"]
 
-        self.num_core_groups = 2 * self.cores + 1
+        self.num_core_groups = 2 * self.cores - 1
 
     def get_base_power(self):
         return self.powers["BASE"][0]
