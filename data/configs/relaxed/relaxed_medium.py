@@ -22,18 +22,12 @@ env = {
         "power_edge_to_cloud": 3.0,
         "bandwidth_edge_to_edge": 1000,
         "power_edge_to_edge": 3.0,
-        "bandwidth_device_to_cloud": 191,
-        "power_device_to_cloud": 7.43,
 
         "upload_bandwidth_device": 191,
-
         "download_bandwidth_edge_device": 191,
-
         "upload_bandwidth_edge_edge": 1000,
         "download_bandwidth_edge_edge": 1000,
-
         "upload_bandwidth_edge_cloud": 1000,
-
         "download_bandwidth_cloud": 1000,
     },
 

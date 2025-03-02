@@ -9,30 +9,10 @@ class RelaxedECC(ECC):
         # ------------ Load communication links information ------------
         self.bandwidth_edge_to_edge = resources["communication_resources"]["bandwidth_edge_to_edge"]
         self.power_edge_to_edge = resources["communication_resources"]["power_edge_to_edge"]
-        self.bandwidth_device_to_cloud = resources["communication_resources"]["bandwidth_device_to_cloud"]
-        self.power_device_to_cloud = resources["communication_resources"]["power_device_to_cloud"]
 
         self.upload_bandwidth_edge_edge = resources["communication_resources"]["upload_bandwidth_edge_edge"]
         self.download_bandwidth_edge_edge = resources["communication_resources"]["download_bandwidth_edge_edge"]
         # =================================================
-
-    def add_node(self, layer, name, spec):
-        first_available_id = len(self.nodes)
-        node = Node(first_available_id, name, layer, self.layers.index(layer), spec)
-        self.nodes.append(node)
-        self.nodes_layers_mapping[layer].append(node.id)
-
-    def add_link(self, src_node, dest_node):
-        self.network_links.append((src_node, dest_node))
-
-    def get_num_nodes(self):
-        return len(self.nodes)
-
-    def get_node_ids_by_layer(self, layer):
-        return self.nodes_layers_mapping[layer]
-
-    def get_node_layer_index(self, n_id):
-        return self.layers.index(self.nodes[n_id].layer)
 
     def get_node_outgoing_links_volume(self, node, dest_type, deadline):
         # Link exists, determine type of nodes
@@ -68,9 +48,6 @@ class RelaxedECC(ECC):
         elif self.nodes[orig_node].layer == "EDGE" and self.nodes[dest_node].layer == "CLOUD":
             bandwidth = self.bandwidth_edge_to_cloud
             power = self.power_edge_to_cloud
-        elif self.nodes[orig_node].layer == "DEVICE" and self.nodes[dest_node].layer == "CLOUD":
-            bandwidth = self.bandwidth_device_to_cloud
-            power = self.power_device_to_cloud
         elif self.nodes[orig_node].layer == "EDGE" and self.nodes[dest_node].layer == "EDGE":
             bandwidth = self.bandwidth_edge_to_edge
             power = self.power_edge_to_edge
