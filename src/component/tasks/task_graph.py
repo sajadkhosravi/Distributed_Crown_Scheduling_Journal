@@ -80,3 +80,21 @@ class TaskGraph:
         for task in task_to_be_removed:
             self.tasks.remove(task)
             self.num_tasks -= 1
+
+    def get_successor_tasks(self, t_id):
+        connected_tasks = []
+
+        for r, s in self.edges:
+            if t_id == r:
+                connected_tasks.append(s)
+
+        return connected_tasks
+
+    def get_predecessor_tasks(self, t_id):
+        connected_tasks = []
+
+        for r, s in self.edges:
+            if t_id == s:
+                connected_tasks.append(r)
+
+        return connected_tasks

@@ -86,3 +86,22 @@ class ECC:
         comm_duration = data_amount / (bandwidth / 8)
         # Communication energy is in J
         return comm_duration * power
+
+    def get_connected_nodes(self, n_id_list):
+        connected_nodes = [[], [], []]
+        connected_nodes_dict = {}
+        for u, v in self.network_links:
+            if u in n_id_list:
+                if u not in connected_nodes_dict:
+                    connected_nodes_dict[u] = set()
+                    connected_nodes_dict[u].add(u)
+                if self.nodes[u].layer_idx <= self.nodes[v].layer_idx:
+                    connected_nodes_dict[u].add(v)
+
+        common_nodes = set.intersection(*connected_nodes_dict.values()) if connected_nodes_dict else set()
+
+        common_nodes_arr = list(common_nodes)
+        for n in common_nodes_arr:
+            connected_nodes[self.nodes[n].layer_idx].append(n)
+
+        return connected_nodes

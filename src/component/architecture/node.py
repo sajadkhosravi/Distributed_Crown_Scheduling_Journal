@@ -47,3 +47,43 @@ class Node:
     def get_task_energy(self, group, workload, max_width, task_type, freq_lvl):
         runtime = self.get_task_runtime(group, workload, max_width, task_type, freq_lvl)
         return runtime * self.powers[task_type][freq_lvl] * self.get_group_width(group)
+
+    def get_groups_with_specific_width(self, width):
+        if width > self.cores:
+            return [1]
+        pwr = math.floor(math.log(self.cores / width, 2))
+        return [i for i in range(2 ** pwr, 2 ** (pwr + 1))]
+
+    def get_parent_core_groups(self, core_group):
+        core_groups = []
+        while core_group > 1:
+            res = core_group // 2
+            core_groups.append(res)
+            core_group = res
+
+        return core_groups
+
+    def get_child_core_groups(self, core_group):
+        core_groups = []
+        candidate = [core_group]
+        while len(candidate) > 0:
+            group_id = candidate.pop(0)
+            if group_id * 2 < self.num_core_groups:
+                res = group_id * 2
+                core_groups.append(res)
+                core_groups.append(res + 1)
+                candidate.append(res)
+                candidate.append(res + 1)
+
+        return core_groups
+
+    def get_required_energy_on_different_groups_and_frequencies(self, task):
+        required_energy = {}
+        for i in range(1, self.num_core_groups + 1):
+            for k in range(len(self.frequencies)):
+                required_energy[str(i) + "-" + str(k)] = self.get_task_energy(i,
+                                                                              task.workload,
+                                                                              task.max_width,
+                                                                              task.type,
+                                                                              k)
+        return sorted(required_energy, key=lambda x: required_energy[x])

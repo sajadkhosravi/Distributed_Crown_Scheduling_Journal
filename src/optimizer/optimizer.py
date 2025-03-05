@@ -23,6 +23,9 @@ class Optimizer:
 
         self.deadline = 0.0
 
+    def initialize_variables(self, x_val_df=pd.DataFrame(), y_val_df=pd.DataFrame(), z_val_df=pd.DataFrame()):
+        pass
+
     # Returns width of group
     def get_group_width(self, group, procs):
         return procs / 2 ** math.floor(math.log(group, 2))
