@@ -23,7 +23,7 @@ class Optimizer:
 
         self.deadline = 0.0
 
-    def initialize_variables(self, x_val_df=pd.DataFrame(), y_val_df=pd.DataFrame(), z_val_df=pd.DataFrame()):
+    def initialize_variables(self, last_round_results):
         pass
 
     # Returns width of group

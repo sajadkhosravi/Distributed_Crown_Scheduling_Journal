@@ -15,13 +15,17 @@ class StrictOptimizer(Optimizer):
         self.opt_model.setParam('TimeLimit', timeout)
         # =================================================
 
-    def initialize_variables(self, x_val_df=pd.DataFrame(), y_val_df=pd.DataFrame(), z_val_df=pd.DataFrame()):
+    def initialize_variables(self, last_round_results):
         num_nodes = self.ecc.get_num_nodes()
         self.set_U = range(0, num_nodes)
         self.sets_I = [range(1, node.num_core_groups + 1) for node in self.ecc.nodes]
         self.set_J = range(0, self.task_graph.num_tasks)
         self.sets_K = [range(0, len(node.frequencies)) for node in self.ecc.nodes]
         self.sets_M = [range(1, node.cores + 1) for node in self.ecc.nodes]
+
+        x_val_df = last_round_results["mapping_df"]
+        y_val_df = last_round_results["links_mapping_df"]
+        z_val_df = last_round_results["node_status_df"]
 
         # x_{u,i,j,k} = 1 if f task j runs in subgroup i of node u=(l,d) on frequency level k
         self.x_vars = {
