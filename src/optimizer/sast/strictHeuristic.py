@@ -17,6 +17,7 @@ class StrictSAST(Optimizer):
         cloud_id = self.ecc.get_node_ids_by_layer("CLOUD")[0]
         self.active_nodes[cloud_id] = 1
         self.task_mapping = pd.DataFrame(columns=["Task", "Node", "Core Group", "Frequency", "IsMapped", "Instance"])
+        self.last_round_mapped_tasks = []
 
     def get_node_available_outgoing_links_volume(self, node, dest_layer_idx):
         return self.outgoing_channel_slack[node][dest_layer_idx]
@@ -46,6 +47,34 @@ class StrictSAST(Optimizer):
         for group in core_groups:
             data[group] = self.workload_slack[node.id][group - 1]
         return sorted(data, key=lambda x: data[x], reverse=True)
+
+
+    def initialize_variables(self, last_round_results):
+        num_nodes = self.ecc.get_num_nodes()
+        self.slacks_init()
+
+        if "workload_slack" in last_round_results:
+            last_round_deadline = last_round_results["deadline"]
+            for u in range(num_nodes):
+                if u < len(last_round_results["workload_slack"]):
+                    for i in range(len(last_round_results["workload_slack"][u])):
+                        self.workload_slack[u][i] = self.workload_slack[u][i] - last_round_deadline + last_round_results["workload_slack"][u][i]
+
+                    self.incoming_channel_slack[u][0] = self.incoming_channel_slack[u][0] - self.ecc.get_node_incoming_links_volume(u, "DEVICE", last_round_deadline) + last_round_results["incoming_channel_slack"][u][0]
+                    self.incoming_channel_slack[u][1] = self.incoming_channel_slack[u][1] - self.ecc.get_node_incoming_links_volume(u, "EDGE", last_round_deadline) + last_round_results["incoming_channel_slack"][u][1]
+                    self.incoming_channel_slack[u][2] = self.incoming_channel_slack[u][2] - self.ecc.get_node_incoming_links_volume(u, "CLOUD", last_round_deadline) + last_round_results["incoming_channel_slack"][u][2]
+
+                    self.outgoing_channel_slack[u][0] = self.outgoing_channel_slack[u][0] - self.ecc.get_node_outgoing_links_volume(u, "DEVICE",last_round_deadline) + last_round_results["outgoing_channel_slack"][u][0]
+                    self.outgoing_channel_slack[u][1] = self.outgoing_channel_slack[u][1] - self.ecc.get_node_outgoing_links_volume(u, "EDGE",last_round_deadline) + last_round_results["outgoing_channel_slack"][u][1]
+                    self.outgoing_channel_slack[u][2] = self.outgoing_channel_slack[u][2] - self.ecc.get_node_outgoing_links_volume(u, "CLOUD", last_round_deadline) + last_round_results["outgoing_channel_slack"][u][2]
+
+                    self.active_nodes[u] = last_round_results["active_nodes"][u]
+
+            for i in range(len(last_round_results["task_mapping"])):
+                row = last_round_results["task_mapping"].iloc[i]
+                self.task_mapping.loc[len(self.task_mapping)] = [row["Task"], row["Node"], row["Core Group"], row["Frequency"], row["IsMapped"], row["Instance"]]
+                self.last_round_mapped_tasks.append(row["Task"])
+
 
     def is_assignable(self, node, core_group, task, predecessors_info, required_time, outgoing_channel_slack,
                       incoming_channel_slack, workload_slack):
@@ -181,6 +210,11 @@ class StrictSAST(Optimizer):
         current_device_idx = 0
         devices = self.ecc.get_node_ids_by_layer("DEVICE")
         for t_id in self.task_graph.source_tasks:
+            if t_id in self.last_round_mapped_tasks:
+                current_device_idx += 1
+                if current_device_idx >= len(devices):
+                    current_device_idx = 0
+                continue
             task = self.task_graph.tasks[t_id]
             current_device = self.ecc.nodes[devices[current_device_idx]]
             core_groups = self.get_core_groups_sorted(current_device, self.task_graph.tasks[t_id].max_width)
@@ -198,6 +232,8 @@ class StrictSAST(Optimizer):
         cloud_id = self.ecc.get_node_ids_by_layer("CLOUD")[0]
         cloud_node = self.ecc.nodes[cloud_id]
         for t_id in self.task_graph.sink_tasks:
+            if t_id in self.last_round_mapped_tasks:
+                continue
             task = self.task_graph.tasks[t_id]
             core_groups = self.get_core_groups_sorted(cloud_node, task.max_width)
             if self.assign(cloud_node, core_groups[0], task, pd.DataFrame(), -1):
@@ -244,7 +280,8 @@ class StrictSAST(Optimizer):
 
         while not q.empty():
             current_task_id = q.get()
-
+            if current_task_id in self.last_round_mapped_tasks:
+                continue
             if not self.is_mapped(current_task_id):
                 predecessors_mapping_info = self.get_predecessor_tasks_mapping_info(current_task_id)
                 mapped_nodes = predecessors_mapping_info["Node"].tolist()
@@ -285,6 +322,8 @@ class StrictSAST(Optimizer):
 
     def tune_mapping(self):
         for j in range(len(self.task_mapping)):
+            if self.task_mapping.iloc[j]["Task"] in self.last_round_mapped_tasks:
+                continue
             self.task_mapping.loc[j, "node type"] = self.ecc.nodes[self.task_mapping.iloc[j]["Node"]].layer_idx
             previous_mapping = self.task_mapping.iloc[j]
             current_core_group = previous_mapping["Core Group"]
@@ -312,7 +351,7 @@ class StrictSAST(Optimizer):
         if self.task_graph.num_tasks < 3:
             status = OPT_STATUS.INFEASIBLE
         else:
-            self.slacks_init()
+            # self.slacks_init()
 
             is_feasible = self.seeding()
 
@@ -521,5 +560,11 @@ class StrictSAST(Optimizer):
             "task_mapping_output_df": task_mapping_output_df,
             "edge_mapping_output_df": edge_mapping_output_df,
             "node_status_df": active_nodes_df,
-            "opt_time_df": time_df
+            "opt_time_df": time_df,
+            "workload_slack": self.workload_slack,
+            "outgoing_channel_slack": self.outgoing_channel_slack,
+            "incoming_channel_slack": self.incoming_channel_slack,
+            "task_mapping": self.task_mapping,
+            "active_nodes": self.active_nodes,
+            "deadline": self.deadline
         }
