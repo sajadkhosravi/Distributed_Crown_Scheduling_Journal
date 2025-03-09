@@ -4,8 +4,6 @@ from queue import Queue
 import pandas as pd
 import time
 
-CLOUD_ID = 0
-
 
 class StrictSAST(Optimizer):
     def __init__(self, task_graph, ecc):
