@@ -322,16 +322,22 @@ class StrictOptimizer(Optimizer):
     def get_results(self, status, opt_time):
         num_nodes = self.ecc.get_num_nodes()
         timeout = False
-        infeasible = False
         if status == OPT_STATUS.TIMEOUT:
             timeout = True
         if self.opt_model.SolCount >= 1:
             if timeout:
                 is_feasible = self.check_required_constraint()
                 if not is_feasible:
+                    time_df = pd.DataFrame({
+                        "time": [opt_time],
+                        "status": [OPT_STATUS.INFEASIBLE.value],
+                        "objective_value": [0.0]
+                    })
                     return {
-                        "status": OPT_STATUS.INFEASIBLE
+                        "status": OPT_STATUS.INFEASIBLE,
+                        "opt_time_df": time_df,
                     }
+
             opt_df = pd.DataFrame.from_dict(self.x_vars, orient="index", columns=["variable_object"])
             opt_df.index = pd.MultiIndex.from_tuples(opt_df.index, names=["node", "group", "task", "frequency"])
             opt_df.reset_index(inplace=True)
@@ -472,6 +478,12 @@ class StrictOptimizer(Optimizer):
             }
 
         else:
+            time_df = pd.DataFrame({
+                "time": [opt_time],
+                "status": [OPT_STATUS.INFEASIBLE.value],
+                "objective_value": [0.0]
+            })
             return {
-                "status": OPT_STATUS.INFEASIBLE
+                "status": OPT_STATUS.INFEASIBLE,
+                "opt_time_df": time_df,
             }

@@ -342,9 +342,16 @@ class RelaxedOptimizer(Optimizer):
             if timeout:
                 is_feasible = self.check_required_constraint()
                 if not is_feasible:
+                    time_df = pd.DataFrame({
+                        "time": [opt_time],
+                        "status": [OPT_STATUS.INFEASIBLE.value],
+                        "objective_value": [0.0]
+                    })
                     return {
-                        "status": OPT_STATUS.INFEASIBLE
+                        "status": OPT_STATUS.INFEASIBLE,
+                        "opt_time_df": time_df,
                     }
+
             opt_df = pd.DataFrame.from_dict(self.x_vars, orient="index", columns=["variable_object"])
             opt_df.index = pd.MultiIndex.from_tuples(opt_df.index, names=["node", "group", "task", "frequency"])
             opt_df.reset_index(inplace=True)
@@ -485,6 +492,12 @@ class RelaxedOptimizer(Optimizer):
             }
 
         else:
+            time_df = pd.DataFrame({
+                "time": [opt_time],
+                "status": [OPT_STATUS.INFEASIBLE.value],
+                "objective_value": [0.0]
+            })
             return {
-                "status": OPT_STATUS.INFEASIBLE
+                "status": OPT_STATUS.INFEASIBLE,
+                "opt_time_df": time_df,
             }

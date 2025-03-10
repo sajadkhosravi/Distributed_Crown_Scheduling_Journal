@@ -437,8 +437,14 @@ class StrictSAST(Optimizer):
 
     def get_results(self, status, opt_time):
         if status == OPT_STATUS.INFEASIBLE:
+            time_df = pd.DataFrame({
+                "time": [opt_time],
+                "status": [status.value],
+                "objective_value": [0.0]
+            })
             return {
-                "status": status
+                "status": status,
+                "opt_time_df": time_df,
             }
 
         num_nodes = self.ecc.get_num_nodes()
