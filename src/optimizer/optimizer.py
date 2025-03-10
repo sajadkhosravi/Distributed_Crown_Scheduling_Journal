@@ -88,7 +88,6 @@ class Optimizer:
     def print_results(self, result, output_path):
         if not os.path.exists(output_path):
             os.makedirs(output_path)
-        if result["status"] == OPT_STATUS.FEASIBLE:
-            for key in result:
-                if key.endswith("_df"):
-                    result[key].to_csv(os.path.join(output_path, key[:-3] + ".csv"), index=False)
+        for key in result:
+            if key.endswith("_df"):
+                result[key].to_csv(os.path.join(output_path, key[:-3] + ".csv"), index=False)

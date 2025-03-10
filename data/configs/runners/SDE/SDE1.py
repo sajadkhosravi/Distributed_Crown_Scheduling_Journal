@@ -1,6 +1,6 @@
 run_configs = [
     {
-        "id": 1001,
+        "id": "1001",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -15,7 +15,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1002,
+        "id": "1002",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -48,7 +48,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1003,
+        "id": "1003",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -69,7 +69,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1004,
+        "id": "1004",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -84,7 +84,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1005,
+        "id": "1005",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -117,7 +117,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1006,
+        "id": "1006",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -138,7 +138,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1007,
+        "id": "1007",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -153,7 +153,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1008,
+        "id": "1008",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -186,7 +186,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1009,
+        "id": "1009",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -207,7 +207,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1010,
+        "id": "1010",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
@@ -222,7 +222,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1011,
+        "id": "1011",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
@@ -255,7 +255,7 @@ run_configs = [
         ]
     },
     {
-        "id": 1012,
+        "id": "1012",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
