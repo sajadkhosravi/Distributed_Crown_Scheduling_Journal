@@ -1,10 +1,9 @@
 run_configs = [
     {
-        "id": "ST2",
+        "id": "STATIC/STEP0",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -15,11 +14,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST4",
+        "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -30,11 +28,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST6",
+        "id": "STATIC/STEP2",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -45,11 +42,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST8",
+        "id": "STATIC/STEP3",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -60,11 +56,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST10",
+        "id": "STATIC/STEP4",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -75,11 +70,10 @@ run_configs = [
         ]
     },
     {
-        "id": "DY246810",
+        "id": "DYNAMIC",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "DYNAMIC",
         "task_graphs": [
             [
                 {
@@ -114,11 +108,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST2",
+        "id": "STATIC/STEP0",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -129,11 +122,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST4",
+        "id": "STATIC/STEP1",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -144,11 +136,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST6",
+        "id": "STATIC/STEP2",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -159,11 +150,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST8",
+        "id": "STATIC/STEP3",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -174,11 +164,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST10",
+        "id": "STATIC/STEP4",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -189,12 +178,17 @@ run_configs = [
         ]
     },
     {
-        "id": "DY246810",
+        "id": "DYNAMIC",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
-        "type": "DYNAMIC",
         "task_graphs": [
+            [
+                {
+                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
+                    "instances": 2
+                }
+            ],
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
@@ -222,11 +216,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST2",
+        "id": "STATIC/STEP0",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -237,11 +230,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST4",
+        "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -252,11 +244,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST6",
+        "id": "STATIC/STEP2",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -267,11 +258,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST8",
+        "id": "STATIC/STEP3",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -282,11 +272,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST10",
+        "id": "STATIC/STEP4",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -297,12 +286,17 @@ run_configs = [
         ]
     },
     {
-        "id": "DY246810",
+        "id": "DYNAMIC",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "DYNAMIC",
         "task_graphs": [
+            [
+                {
+                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
+                    "instances": 2
+                }
+            ],
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
@@ -330,11 +324,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST2",
+        "id": "STATIC/STEP0",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -345,11 +338,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST4",
+        "id": "STATIC/STEP1",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -360,11 +352,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST6",
+        "id": "STATIC/STEP2",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -375,11 +366,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST8",
+        "id": "STATIC/STEP3",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -390,11 +380,10 @@ run_configs = [
         ]
     },
     {
-        "id": "ST10",
+        "id": "STATIC/STEP4",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "STATIC",
         "task_graphs": [
             [
                 {
@@ -405,12 +394,17 @@ run_configs = [
         ]
     },
     {
-        "id": "DY246810",
+        "id": "DYNAMIC",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
-        "type": "DYNAMIC",
         "task_graphs": [
+            [
+                {
+                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
+                    "instances": 2
+                }
+            ],
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",

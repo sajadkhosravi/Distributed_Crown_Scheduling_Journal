@@ -53,10 +53,10 @@ def run(run_conf):
 
         if run_conf["type"] == "SYMMETRIC":
             opt_result = optimizer.get_symmetrical_results(opt_info["status"], opt_info["opt_time"])
-            optimizer.print_results(opt_result, run_conf["output_dir"] + "step" + str(step) + "/")
+            optimizer.print_results(opt_result, run_conf["output_dir"] + "STEP" + str(step) + "/")
         else:
             opt_result = optimizer.get_results(opt_info["status"], opt_info["opt_time"])
-            optimizer.print_results(opt_result, run_conf["output_dir"] + "step" + str(step) + "/")
+            optimizer.print_results(opt_result, run_conf["output_dir"] + "STEP" + str(step) + "/")
 
         if opt_info["status"] == OPT_STATUS.INFEASIBLE:
             opt_result = {
