@@ -2,7 +2,7 @@ env = {
     "communication_resources": {
         "network_links": [
             (1, 0), # edge to cloud
-            (3, 1), (4, 1), (5, 1), # devices to edge 1
+            (2, 1), (3, 1), (4, 1), # devices to edge 1
         ],
         "bandwidth_device_to_edge": 191,
         "power_device_to_edge": 7.43,
