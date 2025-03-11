@@ -83,7 +83,7 @@ class Optimizer:
         return True
 
     def get_results(self, status, opt_time):
-        pass
+        return {}
 
     def print_results(self, result, output_path):
         if not os.path.exists(output_path):
@@ -91,3 +91,71 @@ class Optimizer:
         for key in result:
             if key.endswith("_df"):
                 result[key].to_csv(os.path.join(output_path, key[:-3] + ".csv"), index=False)
+
+    def get_symmetric_node_id(self, node, level):
+        n_id = node.id
+        if node.layer == "DEVICE":
+            n_id = node.id + (level * len(self.ecc.get_node_ids_by_layer("EDGE")))
+
+        return n_id
+
+    def get_symmetric_mirror_node_ids(self, node, level):
+        devices = [
+            len(self.ecc.get_node_ids_by_layer("DEVICE")),
+            len(self.ecc.get_node_ids_by_layer("EDGE")),
+            len(self.ecc.get_node_ids_by_layer("CLOUD")),
+        ]
+        n_ids = []
+        if node.layer == "CLOUD":
+            n_ids.append(node.id)
+        elif node.layer == "EDGE":
+            for l in range(1, level):
+                n_ids.append(node.id + (devices[1] * l))
+        else:
+            for l in range(1, level):
+                n_ids.append(node.id + (level * devices[1]) + (l * devices[0]))
+
+        return n_ids
+
+    def get_symmetrical_results(self, status, opt_time, level):
+        result = self.get_results(status, opt_time)
+        if result["status"] == OPT_STATUS.FEASIBLE:
+            cloud_id = self.ecc.get_node_ids_by_layer("CLOUD")[0]
+            cloud = self.ecc.nodes[cloud_id]
+            for i in range(len(result["nodes_energy_df"])):
+                row = result["nodes_energy_df"].iloc[i]
+                if row["node"] == cloud_id:
+                    result["nodes_energy_df"].loc[i] = [int(self.get_symmetric_node_id(cloud, level)),
+                                                        row["computation"] * level,
+                                                        row["base_power"],
+                                                        row["communication"] * level,
+                                                        row["computation"] * level + row["base_power"] + row["communication"] * level,
+                                                        round((row["computation"] * level + row["base_power"] + row["communication"] * level) / self.deadline, 3)
+                                                        ]
+
+                else:
+                    for n_id in self.get_symmetric_mirror_node_ids(self.ecc.nodes[int(row["node"])], level):
+                        result["nodes_energy_df"].loc[len(result["nodes_energy_df"])] = [
+                            n_id,
+                            row["computation"],
+                            row["base_power"],
+                            row["communication"],
+                            row["overall"],
+                            row["power"]
+                        ]
+                    result["nodes_energy_df"].loc[i, "node"] = self.get_symmetric_node_id(self.ecc.nodes[int(row["node"])], level)
+
+            result["nodes_energy_df"]["node"] = result["nodes_energy_df"]["node"].astype(int)
+            result["nodes_energy_df"].sort_values(by=["node"], inplace=True)
+
+
+
+            overall_data = result["overall_energy_df"].iloc[0]
+            result["overall_energy_df"].loc[0] = [
+                overall_data["base_power"] * level - (level - 1) * cloud.get_base_power(),
+                overall_data["communication"] * level,
+                overall_data["computation"] * level,
+                overall_data["overall"] * level - (level - 1) * cloud.get_base_power(),
+                round((overall_data["overall"] * level - (level - 1) * cloud.get_base_power())/self.deadline, 3)
+            ]
+        return result
