@@ -1,6 +1,6 @@
 run_configs = [
     {
-        "id": "STATIC/STEP1",
+        "id": "STATIC/STEP0",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -14,7 +14,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP2",
+        "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -28,7 +28,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP3",
+        "id": "STATIC/STEP2",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -42,7 +42,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP4",
+        "id": "STATIC/STEP3",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "ILP",
@@ -88,7 +88,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP1",
+        "id": "STATIC/STEP0",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -102,7 +102,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP2",
+        "id": "STATIC/STEP1",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -116,7 +116,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP3",
+        "id": "STATIC/STEP2",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -130,7 +130,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP4",
+        "id": "STATIC/STEP3",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "ILP",
@@ -176,7 +176,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP1",
+        "id": "STATIC/STEP0",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -190,7 +190,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP2",
+        "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -204,7 +204,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP3",
+        "id": "STATIC/STEP2",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -218,7 +218,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP4",
+        "id": "STATIC/STEP3",
         "env": "STRICT",
         "output_dir": "./output/",
         "method": "SAST",
@@ -264,7 +264,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP1",
+        "id": "STATIC/STEP0",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
@@ -278,7 +278,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP2",
+        "id": "STATIC/STEP1",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
@@ -292,7 +292,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP3",
+        "id": "STATIC/STEP2",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",
@@ -306,7 +306,7 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP4",
+        "id": "STATIC/STEP3",
         "env": "RELAXED",
         "output_dir": "./output/",
         "method": "SAST",

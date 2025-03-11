@@ -64,3 +64,19 @@ def run(run_conf):
                 "links_mapping_df": pd.DataFrame(),
                 "node_status_df": pd.DataFrame()
             }
+
+
+run({
+        "id": "SYMMETRIC/STEP1",
+        "env": "STRICT",
+        "output_dir": "./output/",
+        "method": "ILP",
+        "task_graphs": [
+            [
+                {
+                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
+                    "instances": 4
+                }
+            ]
+        ]
+    },)
