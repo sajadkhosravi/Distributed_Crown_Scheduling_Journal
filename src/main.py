@@ -14,7 +14,7 @@ from src.component.tasks.task_graph import TaskGraph
 from src.component.tasks.relaxed_task_graph import RelaxedTaskGraph
 from src.optimizer.optimizerStatus import Status as OPT_STATUS
 from data.configs.optimizer_config import CONFIG
-
+import copy
 import pandas as pd
 import igraph
 
@@ -67,6 +67,7 @@ def run(run_conf):
 
         deadline = optimizer.set_deadline()
         print(f'{deadline=}')
+        previous_round_result = copy.deepcopy(opt_result)
         optimizer.initialize_variables(opt_result)
         opt_info = optimizer.optimize()
 
@@ -78,8 +79,4 @@ def run(run_conf):
             optimizer.print_results(opt_result, run_conf["output_dir"] + "STEP" + str(step) + "/")
 
         if opt_info["status"] == OPT_STATUS.INFEASIBLE:
-            opt_result = {
-                "mapping_df": pd.DataFrame(),
-                "links_mapping_df": pd.DataFrame(),
-                "node_status_df": pd.DataFrame()
-            }
+            opt_result = previous_round_result
