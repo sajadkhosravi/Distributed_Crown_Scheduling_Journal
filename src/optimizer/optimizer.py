@@ -66,7 +66,7 @@ class Optimizer:
 
     def check_required_constraint(self):
         for u, v in self.ecc.network_links:
-            for r, s in self.edges:
+            for r, s in self.task_graph.edges:
                 var0 = self.y_vars[u, v, r, s].X
                 var1 = 0
                 var2 = 0
