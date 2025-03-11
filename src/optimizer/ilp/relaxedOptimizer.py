@@ -279,11 +279,11 @@ class RelaxedOptimizer(Optimizer):
                 if not is_feasible:
                     time_df = pd.DataFrame({
                         "time": [opt_time],
-                        "status": [OPT_STATUS.INFEASIBLE.value],
+                        "status": [OPT_STATUS.TIMEOUT.value],
                         "objective_value": [0.0]
                     })
                     return {
-                        "status": OPT_STATUS.INFEASIBLE,
+                        "status": OPT_STATUS.TIMEOUT,
                         "opt_time_df": time_df,
                     }
 
