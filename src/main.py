@@ -4,10 +4,8 @@ from src.optimizer.sast.strictHeuristic import StrictSAST
 from src.optimizer.sast.relaxedHeuristic import RelaxedSAST
 from src.component.architecture.ecc import ECC
 from src.component.architecture.relaxed_ecc import RelaxedECC
-# from data.configs.strict.strict_medium import env as env_strict
-from data.configs.strict.strict_large import env as env_strict
-# from data.configs.relaxed.relaxed_medium import env as env_relaxed
-from data.configs.relaxed.relaxed_large import env as env_relaxed
+from data.configs.strict.strict_medium import env as env_strict
+from data.configs.relaxed.relaxed_medium import env as env_relaxed
 from src.component.tasks.task_graph import TaskGraph
 from src.component.tasks.relaxed_task_graph import RelaxedTaskGraph
 from src.optimizer.optimizerStatus import Status as OPT_STATUS

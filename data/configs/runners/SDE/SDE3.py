@@ -1,19 +1,5 @@
 run_configs = [
     {
-        "id": "STATIC/STEP0",
-        "env": "STRICT",
-        "output_dir": "./output/",
-        "method": "ILP",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ]
-        ]
-    },
-    {
         "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
@@ -78,13 +64,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ],
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
+                    "instances": 4
                 }
             ],
             [
@@ -105,20 +85,6 @@ run_configs = [
                     "instances": 4
                 }
             ],
-        ]
-    },
-    {
-        "id": "STATIC/STEP0",
-        "env": "RELAXED",
-        "output_dir": "./output/",
-        "method": "ILP",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ]
         ]
     },
     {
@@ -186,13 +152,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ],
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
+                    "instances": 4
                 }
             ],
             [
@@ -213,20 +173,6 @@ run_configs = [
                     "instances": 4
                 }
             ],
-        ]
-    },
-    {
-        "id": "STATIC/STEP0",
-        "env": "STRICT",
-        "output_dir": "./output/",
-        "method": "SAST",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ]
         ]
     },
     {
@@ -294,13 +240,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ],
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
+                    "instances": 4
                 }
             ],
             [
@@ -321,20 +261,6 @@ run_configs = [
                     "instances": 4
                 }
             ],
-        ]
-    },
-    {
-        "id": "STATIC/STEP0",
-        "env": "RELAXED",
-        "output_dir": "./output/",
-        "method": "SAST",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ]
         ]
     },
     {
@@ -402,13 +328,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
-                }
-            ],
-            [
-                {
-                    "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-                    "instances": 2
+                    "instances": 4
                 }
             ],
             [
