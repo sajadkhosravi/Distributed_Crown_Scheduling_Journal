@@ -1,9 +1,9 @@
-deadline = "LOOSE"
+deadline = "MODERATE"
 
 deadline_coeff = {
     "LOOSE": 2,
-    "Moderate": 1,
-    "Tight": 0.5
+    "MODERATE": 1,
+    "TIGHT": 0.5
 }
 
 run_configs = [
