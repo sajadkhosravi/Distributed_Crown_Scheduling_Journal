@@ -10,7 +10,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -26,7 +26,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -42,7 +42,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP2",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -58,7 +58,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP3",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -74,7 +74,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -90,7 +90,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -106,7 +106,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP2",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -122,7 +122,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP3",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -138,7 +138,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -154,7 +154,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -170,7 +170,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP2",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -186,7 +186,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP3",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -202,7 +202,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -218,7 +218,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -234,7 +234,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP2",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -250,7 +250,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP3",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -266,7 +266,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -282,7 +282,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -298,7 +298,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP2",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -314,7 +314,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP3",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -330,7 +330,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -346,7 +346,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -362,7 +362,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP2",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -378,7 +378,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP3",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -394,7 +394,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -410,7 +410,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -426,7 +426,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP2",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -442,7 +442,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP3",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -458,7 +458,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -474,7 +474,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -490,7 +490,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP2",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -506,7 +506,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP3",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [

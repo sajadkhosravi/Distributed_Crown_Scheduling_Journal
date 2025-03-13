@@ -10,7 +10,7 @@ run_configs = [
     {
         "id": "STATIC/STEP1",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -25,7 +25,7 @@ run_configs = [
     {
         "id": "STATIC/STEP2",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -40,7 +40,7 @@ run_configs = [
     {
         "id": "STATIC/STEP3",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -55,7 +55,7 @@ run_configs = [
     {
         "id": "DYNAMIC",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -88,7 +88,7 @@ run_configs = [
     {
         "id": "STATIC/STEP1",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -103,7 +103,7 @@ run_configs = [
     {
         "id": "STATIC/STEP2",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -118,7 +118,7 @@ run_configs = [
     {
         "id": "STATIC/STEP3",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -133,7 +133,7 @@ run_configs = [
     {
         "id": "DYNAMIC",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "ILP",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -166,7 +166,7 @@ run_configs = [
     {
         "id": "STATIC/STEP1",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -181,7 +181,7 @@ run_configs = [
     {
         "id": "STATIC/STEP2",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -196,7 +196,7 @@ run_configs = [
     {
         "id": "STATIC/STEP3",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -211,7 +211,7 @@ run_configs = [
     {
         "id": "DYNAMIC",
         "env": "STRICT",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -244,7 +244,7 @@ run_configs = [
     {
         "id": "STATIC/STEP1",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -259,7 +259,7 @@ run_configs = [
     {
         "id": "STATIC/STEP2",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -274,7 +274,7 @@ run_configs = [
     {
         "id": "STATIC/STEP3",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
@@ -289,7 +289,7 @@ run_configs = [
     {
         "id": "DYNAMIC",
         "env": "RELAXED",
-        "output_dir": "./output/",
+        "output_dir": "./output/" + deadline + "/",
         "method": "SAST",
         "deadline_coeff": deadline_coeff[deadline],
         "task_graphs": [
