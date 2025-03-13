@@ -65,7 +65,7 @@ def run(run_conf):
         else:
             optimizer = StrictSAST(task_graph, ecc)
 
-        deadline = optimizer.set_deadline()
+        deadline = optimizer.set_deadline(run_conf["deadline_coeff"])
         print(f'{deadline=}')
         previous_round_result = copy.deepcopy(opt_result)
         optimizer.initialize_variables(opt_result)

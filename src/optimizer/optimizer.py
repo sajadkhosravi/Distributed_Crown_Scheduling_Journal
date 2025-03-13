@@ -36,7 +36,7 @@ class Optimizer:
         pwr = math.floor(math.log(procs / width, 2))
         return [i for i in range(2 ** pwr, 2 ** (pwr + 1))]
 
-    def set_deadline(self):
+    def set_deadline(self, coeff):
         # STEP1: Calculate required time for running all tasks on all devices in device layer.
         cores = self.ecc.nodes_spec["DEVICE"]["cores"]
         total_workload = self.task_graph.get_total_workload()
@@ -54,7 +54,7 @@ class Optimizer:
             self.ecc.get_node_ids_by_layer("DEVICE"))
 
         # STEP3: Consider max between STEP1 and STEP2 as deadline.
-        self.deadline = max(computation_deadline, communication_deadline)
+        self.deadline = max(computation_deadline, communication_deadline) * coeff
 
         return self.deadline
 
