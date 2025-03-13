@@ -1,19 +1,5 @@
 run_configs = [
     {
-        "id": "STATIC/STEP0",
-        "env": "STRICT",
-        "output_dir": "./output/",
-        "method": "ILP",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/RandomDAGs/{SIZE_PATH}Graphs/graph_ts{ID}_{SIZE}_task_sets.graphml",
-                    "instances": 4
-                }
-            ]
-        ]
-    },
-    {
         "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
@@ -85,20 +71,6 @@ run_configs = [
                     "instances": 4
                 }
             ],
-        ]
-    },
-    {
-        "id": "STATIC/STEP0",
-        "env": "RELAXED",
-        "output_dir": "./output/",
-        "method": "ILP",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/RandomDAGs/{SIZE_PATH}Graphs/graph_ts{ID}_{SIZE}_task_sets.graphml",
-                    "instances": 4
-                }
-            ]
         ]
     },
     {
@@ -176,20 +148,6 @@ run_configs = [
         ]
     },
     {
-        "id": "STATIC/STEP0",
-        "env": "STRICT",
-        "output_dir": "./output/",
-        "method": "SAST",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/RandomDAGs/{SIZE_PATH}Graphs/graph_ts{ID}_{SIZE}_task_sets.graphml",
-                    "instances": 4
-                }
-            ]
-        ]
-    },
-    {
         "id": "STATIC/STEP1",
         "env": "STRICT",
         "output_dir": "./output/",
@@ -261,20 +219,6 @@ run_configs = [
                     "instances": 4
                 }
             ],
-        ]
-    },
-    {
-        "id": "STATIC/STEP0",
-        "env": "RELAXED",
-        "output_dir": "./output/",
-        "method": "SAST",
-        "task_graphs": [
-            [
-                {
-                    "path": "./data/workflows/RandomDAGs/{SIZE_PATH}Graphs/graph_ts{ID}_{SIZE}_task_sets.graphml",
-                    "instances": 4
-                }
-            ]
         ]
     },
     {
