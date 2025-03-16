@@ -1,8 +1,5 @@
 from src.main import run
-# from data.configs.runners.SDE.SDE1 import run_configs
-# from data.configs.runners.SDE.SDE2 import run_configs
-# from data.configs.runners.SDE.SDE3 import run_configs
-from data.configs.runners.SDE.SDE_SYMMETRIC import run_configs
+from data.configs.runners.SDE.symmetric import run_configs
 
 import time
 
