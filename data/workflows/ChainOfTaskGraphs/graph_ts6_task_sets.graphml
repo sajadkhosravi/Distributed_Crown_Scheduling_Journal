@@ -14,79 +14,59 @@
     <node id="n0">
       <data key="v_task_type">MEMORY</data>
       <data key="v_task_name">instance0_task0</data>
-      <data key="v_workload">3.96</data>
-      <data key="v_max_width">1</data>
+      <data key="v_workload">5.72</data>
+      <data key="v_max_width">8</data>
       <data key="v_instance">0</data>
     </node>
     <node id="n1">
-      <data key="v_task_type">FMULT</data>
+      <data key="v_task_type">SIMD</data>
       <data key="v_task_name">instance0_task1</data>
-      <data key="v_workload">4.88</data>
+      <data key="v_workload">7.16</data>
       <data key="v_max_width">8</data>
       <data key="v_instance">0</data>
     </node>
     <node id="n2">
       <data key="v_task_type">SIMD</data>
       <data key="v_task_name">instance0_task2</data>
-      <data key="v_workload">2.09</data>
-      <data key="v_max_width">1</data>
+      <data key="v_workload">4.35</data>
+      <data key="v_max_width">8</data>
       <data key="v_instance">0</data>
     </node>
     <node id="n3">
-      <data key="v_task_type">SIMD</data>
+      <data key="v_task_type">FMULT</data>
       <data key="v_task_name">instance0_task3</data>
-      <data key="v_workload">8.3</data>
+      <data key="v_workload">5.81</data>
       <data key="v_max_width">8</data>
       <data key="v_instance">0</data>
     </node>
     <node id="n4">
       <data key="v_task_type">FMULT</data>
       <data key="v_task_name">instance0_task4</data>
-      <data key="v_workload">1.11</data>
-      <data key="v_max_width">1</data>
+      <data key="v_workload">5.45</data>
+      <data key="v_max_width">8</data>
       <data key="v_instance">0</data>
     </node>
     <node id="n5">
-      <data key="v_task_type">SIMD</data>
-      <data key="v_task_name">instance0_task5</data>
-      <data key="v_workload">3.87</data>
-      <data key="v_max_width">1</data>
-      <data key="v_instance">0</data>
-    </node>
-    <node id="n6">
-      <data key="v_task_type">SIMD</data>
-      <data key="v_task_name">instance0_task6</data>
-      <data key="v_workload">1.08</data>
-      <data key="v_max_width">4</data>
-      <data key="v_instance">0</data>
-    </node>
-    <node id="n7">
       <data key="v_task_type">MEMORY</data>
-      <data key="v_task_name">instance0_task7</data>
-      <data key="v_workload">2.28</data>
-      <data key="v_max_width">4</data>
+      <data key="v_task_name">instance0_task5</data>
+      <data key="v_workload">7.11</data>
+      <data key="v_max_width">8</data>
       <data key="v_instance">0</data>
     </node>
     <edge source="n1" target="n2">
-      <data key="e_data_transfer">1.5722</data>
+      <data key="e_data_transfer">1.4768</data>
     </edge>
     <edge source="n0" target="n1">
-      <data key="e_data_transfer">3.3554</data>
+      <data key="e_data_transfer">2.991</data>
     </edge>
     <edge source="n2" target="n3">
-      <data key="e_data_transfer">2.9253</data>
+      <data key="e_data_transfer">1.413</data>
     </edge>
     <edge source="n3" target="n4">
-      <data key="e_data_transfer">4.9668</data>
+      <data key="e_data_transfer">2.6032</data>
     </edge>
     <edge source="n4" target="n5">
-      <data key="e_data_transfer">3.7948</data>
-    </edge>
-    <edge source="n5" target="n6">
-      <data key="e_data_transfer">4.3538</data>
-    </edge>
-    <edge source="n6" target="n7">
-      <data key="e_data_transfer">4.473</data>
+      <data key="e_data_transfer">1.0262</data>
     </edge>
   </graph>
 </graphml>
