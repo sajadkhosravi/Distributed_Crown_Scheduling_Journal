@@ -5,18 +5,18 @@ from data.configs.runners.IndependentTaskGraphs.symmetric import run_configs as 
 import time
 import sys
 
-timestamp = int(time.time())
-
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
+    if len(sys.argv) < 4:
         print(
-            "Please specify method (REGULAR, or SYMMETRIC) and number of test cases!")
+            "Please specify method (REGULAR, or SYMMETRIC), start_index, and end_index!")
         sys.exit(1)
 
     method = sys.argv[1]
-    number_of_test_cases = int(sys.argv[2])
+    start_index = int(sys.argv[2])
+    end_index = int(sys.argv[3])
 
-    ids = range(number_of_test_cases)
+    ids = range(start_index, end_index)
+    timestamp = int(time.time())
 
     if method == "SYMMETRIC":
         run_configs = sym_conf

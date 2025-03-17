@@ -5,8 +5,6 @@ from data.configs.runners.SDE.symmetric import run_configs as sym_conf
 import time
 import sys
 
-timestamp = int(time.time())
-
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(
@@ -14,6 +12,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     method = sys.argv[1]
+    timestamp = int(time.time())
 
     if method == "SYMMETRIC":
         run_configs = sym_conf
