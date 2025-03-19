@@ -8,7 +8,7 @@ import sys
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(
-            "Please specify method (STATIC, DYNAMIC, or SYMMETRIC)!")
+            "Please specify method (REGULAR, SYMMETRIC, BOTH)!")
         sys.exit(1)
 
     method = sys.argv[1]
@@ -16,10 +16,13 @@ if __name__ == "__main__":
 
     if method == "SYMMETRIC":
         run_configs = sym_conf
-    else:
+    elif method == "REGULAR":
         run_configs = reg_conf
+    else:
+        run_configs = reg_conf + sym_conf
 
     for run_config in run_configs:
-        run_config["output_dir"] = run_config["output_dir"] + str(timestamp) + "/" + run_config["env"] + "_" + run_config[
-            "method"] + "/" + run_config["id"] + "/"
+        run_config["output_dir"] = run_config["output_dir"] + str(timestamp) + "/" + run_config["env_size"] + "/" + \
+                                   run_config["deadline"] + "/" + run_config["env"] + "_" + run_config["method"] + "/" + \
+                                   run_config["id"] + "/"
         run(run_config)
