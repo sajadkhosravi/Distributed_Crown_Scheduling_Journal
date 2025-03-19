@@ -13,7 +13,7 @@ START_INDEX=$1
 END_INDEX=$2
 
 MODES=("REGULAR" "SYMMETRIC")
- scripts=("CoT_run.py" "ITG_run.py" "RD_run.py" "SDE_run.py")
+scripts=("CoT_run.py" "ITG_run.py" "RD_run.py" "SDE_run.py")
 
 for MODE in "${MODES[@]}"; do
     for script in "${scripts[@]}"; do

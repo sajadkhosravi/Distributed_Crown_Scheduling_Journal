@@ -7,8 +7,7 @@ import sys
 
 if __name__ == "__main__":
     if len(sys.argv) < 4:
-        print(
-            "Please specify method (REGULAR, SYMMETRIC, BOTH), start_index, and end_index!")
+        print("Please specify method (REGULAR, SYMMETRIC, BOTH), start_index, and end_index!")
         sys.exit(1)
 
     method = sys.argv[1]
