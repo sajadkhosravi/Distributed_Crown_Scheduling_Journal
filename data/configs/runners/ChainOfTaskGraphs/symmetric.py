@@ -5,7 +5,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -13,7 +13,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -22,7 +22,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -30,7 +30,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 4
+                    "instances": 12
                 }
             ]
         ],
@@ -39,7 +39,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -47,7 +47,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 1
+                    "instances": 3
                 }
             ]
         ],
@@ -56,7 +56,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -64,7 +64,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -73,7 +73,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -81,7 +81,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -90,7 +90,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -98,7 +98,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 4
+                    "instances": 12
                 }
             ]
         ],
@@ -107,7 +107,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -115,7 +115,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 1
+                    "instances": 3
                 }
             ]
         ],
@@ -124,7 +124,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -132,7 +132,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -141,7 +141,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -149,7 +149,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -158,7 +158,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -166,7 +166,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 4
+                    "instances": 12
                 }
             ]
         ],
@@ -175,7 +175,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -183,7 +183,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 1
+                    "instances": 3
                 }
             ]
         ],
@@ -192,7 +192,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -200,7 +200,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -209,7 +209,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -217,7 +217,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
@@ -226,7 +226,7 @@ run_configs = [
     {
         "id": "SYMMETRIC2/STEP1",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -234,7 +234,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 4
+                    "instances": 12
                 }
             ]
         ],
@@ -243,7 +243,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -251,7 +251,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 1
+                    "instances": 3
                 }
             ]
         ],
@@ -260,7 +260,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "RELAXED",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "SAST",
         "deadline": deadline,
@@ -268,7 +268,7 @@ run_configs = [
             [
                 {
                     "path": "./data/workflows/ChainOfTaskGraphs/graph_ts{ID}_task_sets.graphml",
-                    "instances": 2
+                    "instances": 6
                 }
             ]
         ],
