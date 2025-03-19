@@ -2,7 +2,7 @@ env = {
     "communication_resources": {
         "network_links": [
             (1, 0), # edge to cloud
-            (2, 1), (3, 1), # devices to edge 1
+            (2, 1), # devices to edge 1
         ],
         "bandwidth_device_to_edge": 191,
         "power_device_to_edge": 7.43,
@@ -92,14 +92,14 @@ env = {
                 "TRANSFER": 1.0,
             },
             "frequencies": [0.8, 0.9, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.9, 2.0, 2.1, 2.3, 2.4, 2.5, 2.7, 2.8],
-            "cores": 8
+            "cores": 2
         },
     },
 
     "nodes": {
         "CLOUD": 1,
         "EDGE": 1,
-        "DEVICE": 2,
+        "DEVICE": 1,
     },
 
     "layers": ["DEVICE", "EDGE", "CLOUD"],

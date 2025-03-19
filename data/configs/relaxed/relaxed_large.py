@@ -1,15 +1,11 @@
 env = {
     "communication_resources": {
         "network_links": [
-            (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0),  # edge to cloud
-            (9, 1), (10, 1), (11, 1), (12, 1),  # devices to edge 1
-            (9, 2), (10, 2), (11, 2), (12, 2), #devices to edge 2
-            (13, 3), (14, 3), (15, 3), (16, 3),  # devices to edge 3
-            (13, 4), (14, 4), (15, 4), (16, 4),  # devices to edge 4
-            (17, 5), (18, 5), (19, 5), (20, 5),  # devices to edge 5
-            (17, 6), (18, 6), (19, 6), (20, 6),  # devices to edge 6
-            (21, 7), (22, 7), (23, 7), (24, 7),  # devices to edge 7
-            (21, 8), (22, 8), (23, 8), (24, 8),  # devices to edge 8
+            (1, 0), (2, 0), (3, 0), (4, 0),  # edge to cloud
+            (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1),  # devices to edge 1
+            (5, 2), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2),  # devices to edge 2
+            (11, 3), (12, 3), (13, 3), (14, 3), (15, 3), (16, 3), # devices to edge 3
+            (11, 4), (12, 4), (13, 4), (14, 4), (15, 4), (16, 4),  # devices to edge 4
 
             (1, 2),  # edge 1 to edge 2
             (2, 1),  # edge 2 to edge 1
@@ -19,18 +15,6 @@ env = {
 
             (3, 4),  # edge 3 to edge 4
             (4, 3),  # edge 4 to edge 3
-
-            (4, 5),  # edge 4 to edge 5
-            (5, 4),  # edge 5 to edge 4
-
-            (5, 6),  # edge 5 to edge 6
-            (6, 5),  # edge 6 to edge 5
-
-            (6, 7),  # edge 6 to edge 7
-            (7, 6),  # edge 7 to edge 6
-
-            (7, 8),  # edge 7 to edge 8
-            (8, 7),  # edge 8 to edge 7
 
         ],
         "bandwidth_device_to_edge": 191,
@@ -127,8 +111,8 @@ env = {
 
     "nodes": {
         "CLOUD": 1,
-        "EDGE": 8,
-        "DEVICE": 16,
+        "EDGE": 4,
+        "DEVICE": 12,
     },
 
     "layers": ["DEVICE", "EDGE", "CLOUD"]

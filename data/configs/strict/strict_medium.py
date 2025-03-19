@@ -1,11 +1,9 @@
 env = {
     "communication_resources": {
         "network_links": [
-            (1, 0), (2, 0), (3, 0), (4, 0),  # edge to cloud
-            (5, 1), (6, 1), (7, 1), (8, 1),  # devices to edge 1
-            (5, 2), (6, 2), (7, 2), (8, 2),  # devices to edge 2
-            (9, 3), (10, 3), (11, 3), (12, 3),  # devices to edge 3
-            (9, 4), (10, 4), (11, 4), (12, 4),  # devices to edge 4
+            (1, 0), (2, 0),  # edge to cloud
+            (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1),  # devices to edge 1
+            (3, 2), (4, 2), (5, 2), (6, 2), (7, 2), (8, 2),  # devices to edge 2
         ],
         "bandwidth_device_to_edge": 191,
         # Consider linear relation between bandwidth and power
@@ -13,14 +11,13 @@ env = {
         "bandwidth_edge_to_cloud": 1000,
         "power_edge_to_cloud": 3.0,
 
-
         "upload_bandwidth_device": 191,
         "download_bandwidth_edge_device": 191,
         "upload_bandwidth_edge_cloud": 1000,
         "download_bandwidth_cloud": 1000,
     },
 
-        "computation_resources": {
+    "computation_resources": {
 
         # Raspberry Pi zero 2W
         "DEVICE": {
@@ -93,9 +90,9 @@ env = {
 
     "nodes": {
         "CLOUD": 1,
-        "EDGE": 4,
-        "DEVICE": 8,
+        "EDGE": 2,
+        "DEVICE": 6,
     },
 
-    "layers": ["DEVICE", "EDGE", "CLOUD"]
+    "layers": ["DEVICE", "EDGE", "CLOUD"],
 }
