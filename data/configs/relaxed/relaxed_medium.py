@@ -1,11 +1,11 @@
 env = {
-    "communication_resources": {
+        "communication_resources": {
         "network_links": [
             (1, 0), (2, 0), (3, 0), (4, 0),  # edge to cloud
-            (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1),  # devices to edge 1
-            (5, 2), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2),  # devices to edge 2
-            (11, 3), (12, 3), (13, 3), (14, 3), (15, 3), (16, 3),  # devices to edge 3
-            (11, 4), (12, 4), (13, 4), (14, 4), (15, 4), (16, 4),  # devices to edge 4
+            (5, 1), (6, 1), (7, 1), (8, 1), # devices to edge 1
+            (5, 2), (6, 2), (7, 2), (8, 2), # devices to edge 2
+            (9, 3), (10, 3), (11, 3), (12, 3),  # devices to edge 3
+            (9, 4), (10, 4), (11, 4), (12, 4), # devices to edge 4
 
             (1, 2),  # edge 1 to edge 2
             (2, 1),  # edge 2 to edge 1
@@ -111,7 +111,7 @@ env = {
     "nodes": {
         "CLOUD": 1,
         "EDGE": 4,
-        "DEVICE": 12,
+        "DEVICE": 8,
     },
 
     "layers": ["DEVICE", "EDGE", "CLOUD"]

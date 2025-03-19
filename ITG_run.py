@@ -8,7 +8,7 @@ import sys
 if __name__ == "__main__":
     if len(sys.argv) < 4:
         print(
-            "Please specify method (REGULAR, or SYMMETRIC), start_index, and end_index!")
+            "Please specify method (REGULAR, SYMMETRIC, BOTH), start_index, and end_index!")
         sys.exit(1)
 
     method = sys.argv[1]
@@ -20,14 +20,17 @@ if __name__ == "__main__":
 
     if method == "SYMMETRIC":
         run_configs = sym_conf
-    else:
+    elif method == "REGULAR":
         run_configs = reg_conf
+    else:
+        run_configs = reg_conf + sym_conf
 
     for run_config in run_configs:
         output_dir = run_config["output_dir"]
         for idx in ids:
-            run_config["output_dir"] = output_dir + str(timestamp) + "/IndependentTaskGraphs/" + run_config["env"] + "_" + \
-                                       run_config["method"] + "/tg_" + str(idx) + "/" + run_config["id"] + "/"
+            run_config["output_dir"] = output_dir + str(timestamp) + "/" + run_config["env_size"] + "/" + run_config[
+                "deadline"] + "/" + run_config["env"] + "_" + run_config["method"] + "/tg_" + str(idx) + "/" + \
+                                       run_config["id"] + "/"
             for step in range(len(run_config["task_graphs"])):
                 for tg_idx in range(len(run_config["task_graphs"][step])):
                     run_config["task_graphs"][step][tg_idx]["path"] = run_config["task_graphs"][step][tg_idx][

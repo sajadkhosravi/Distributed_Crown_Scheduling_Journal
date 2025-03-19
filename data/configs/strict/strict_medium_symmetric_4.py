@@ -2,7 +2,7 @@ env = {
     "communication_resources": {
         "network_links": [
             (1, 0),  # edge to cloud
-            (2, 1), (3, 1), (4, 1)  # devices to edge 1
+            (2, 1), (3, 1),  # devices to edge 1
         ],
         "bandwidth_device_to_edge": 191,
         # Consider linear relation between bandwidth and power
@@ -91,7 +91,7 @@ env = {
     "nodes": {
         "CLOUD": 1,
         "EDGE": 1,
-        "DEVICE": 3,
+        "DEVICE": 2,
     },
 
     "layers": ["DEVICE", "EDGE", "CLOUD"],

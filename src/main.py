@@ -4,12 +4,18 @@ from src.optimizer.sast.strictHeuristic import StrictSAST
 from src.optimizer.sast.relaxedHeuristic import RelaxedSAST
 from src.component.architecture.ecc import ECC
 from src.component.architecture.relaxed_ecc import RelaxedECC
-from data.configs.strict.strict_medium import env as env_strict
-from data.configs.strict.strict_medium_symmetric_2 import env as env_strict_symmetric_2
-from data.configs.strict.strict_medium_symmetric_4 import env as env_strict_symmetric_4
-from data.configs.relaxed.relaxed_medium import env as env_relaxed
-from data.configs.relaxed.relaxed_medium_symmetric_2 import env as env_relaxed_symmetric_2
-from data.configs.relaxed.relaxed_medium_symmetric_4 import env as env_relaxed_symmetric_4
+from data.configs.strict.strict_medium import env as env_strict_medium
+from data.configs.strict.strict_large import env as env_strict_large
+from data.configs.strict.strict_medium_symmetric_2 import env as env_strict_symmetric_2_medium
+from data.configs.strict.strict_large_symmetric_2 import env as env_strict_symmetric_2_large
+from data.configs.strict.strict_medium_symmetric_4 import env as env_strict_symmetric_4_medium
+from data.configs.strict.strict_large_symmetric_4 import env as env_strict_symmetric_4_large
+from data.configs.relaxed.relaxed_medium import env as env_relaxed_medium
+from data.configs.relaxed.relaxed_large import env as env_relaxed_large
+from data.configs.relaxed.relaxed_medium_symmetric_2 import env as env_relaxed_symmetric_2_medium
+from data.configs.relaxed.relaxed_large_symmetric_2 import env as env_relaxed_symmetric_2_large
+from data.configs.relaxed.relaxed_medium_symmetric_4 import env as env_relaxed_symmetric_4_medium
+from data.configs.relaxed.relaxed_large_symmetric_4 import env as env_relaxed_symmetric_4_large
 from src.component.tasks.task_graph import TaskGraph
 from src.component.tasks.relaxed_task_graph import RelaxedTaskGraph
 from src.optimizer.optimizerStatus import Status as OPT_STATUS
@@ -23,20 +29,39 @@ def run(run_conf):
     print(f'{run_conf["id"]=}')
     if "SYMMETRIC" in run_conf["id"]:
         if run_conf["level"] == 2 and run_conf["env"] == "RELAXED":
-            env = env_relaxed_symmetric_2
+            if run_conf["env_size"] == "LARGE":
+                env = env_relaxed_symmetric_2_large
+            else:
+                env = env_relaxed_symmetric_2_medium
         elif run_conf["level"] == 4 and run_conf["env"] == "RELAXED":
-            env = env_relaxed_symmetric_4
+            if run_conf["env_size"] == "LARGE":
+                env = env_relaxed_symmetric_4_large
+            else:
+                env = env_relaxed_symmetric_4_medium
         elif run_conf["level"] == 2 and run_conf["env"] == "STRICT":
-            env = env_strict_symmetric_2
+            if run_conf["env_size"] == "LARGE":
+                env = env_strict_symmetric_2_large
+            else:
+                env = env_strict_symmetric_2_medium
         elif run_conf["level"] == 4 and run_conf["env"] == "STRICT":
-            env = env_strict_symmetric_4
+            if run_conf["env_size"] == "LARGE":
+                env = env_strict_symmetric_4_large
+            else:
+                env = env_strict_symmetric_4_medium
         else:
-            env = env_strict
+            raise Exception("Env not supported!")
     else:
         if run_conf["env"] == "RELAXED":
-            env = env_relaxed
+            if run_conf["env_size"] == "LARGE":
+                env = env_relaxed_large
+            else:
+                env = env_relaxed_medium
         else:
-            env = env_strict
+            if run_conf["env_size"] == "LARGE":
+                env = env_strict_large
+            else:
+                env = env_strict_medium
+
     if run_conf["env"] == "RELAXED":
         ecc = RelaxedECC(env)
         task_graph = RelaxedTaskGraph()
@@ -65,7 +90,8 @@ def run(run_conf):
         else:
             optimizer = StrictSAST(task_graph, ecc)
 
-        deadline = optimizer.set_deadline(run_conf["deadline_coeff"])
+        deadline_coeff = CONFIG["deadline_coeff"][run_conf["deadline"]]
+        deadline = optimizer.set_deadline(deadline_coeff)
         print(f'{deadline=}')
         previous_round_result = copy.deepcopy(opt_result)
         optimizer.initialize_variables(opt_result)
@@ -80,3 +106,5 @@ def run(run_conf):
 
         if opt_info["status"] == OPT_STATUS.INFEASIBLE:
             opt_result = previous_round_result
+
+        print("Optimizer: " + run_conf["env"] + "_" + run_conf["method"]  + " Status: " + opt_info["status"].value)

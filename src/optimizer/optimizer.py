@@ -38,11 +38,12 @@ class Optimizer:
 
     def set_deadline(self, coeff):
         # STEP1: Calculate required time for running all tasks on all devices in device layer.
-        cores = self.ecc.nodes_spec["DEVICE"]["cores"]
+        device_cores = self.ecc.nodes_spec["DEVICE"]["cores"]
+        cloud_cores = self.ecc.nodes_spec["CLOUD"]["cores"]
         total_workload = self.task_graph.get_total_workload()
-        lower_bound = total_workload / (cores * self.ecc.nodes_spec["DEVICE"]["frequencies"][-1])
-        upper_target = total_workload / (cores * self.ecc.nodes_spec["DEVICE"]["frequencies"][0])
-        computation_deadline = (lower_bound + upper_target) / 2 / len(self.ecc.get_node_ids_by_layer("DEVICE"))
+        lower_bound = total_workload / (cloud_cores * self.ecc.nodes_spec["CLOUD"]["frequencies"][-1])
+        upper_target = total_workload / (device_cores * self.ecc.nodes_spec["DEVICE"]["frequencies"][0])
+        computation_deadline = (lower_bound + upper_target) / 2
 
         # STEP2: Calculate required time for communication all input data between devices and cloud.
         total_data = self.task_graph.get_total_data()
@@ -50,8 +51,7 @@ class Optimizer:
         max_bandwidth = max(self.ecc.bandwidth_device_to_edge, self.ecc.bandwidth_edge_to_cloud)
         min_communication_duration = total_data / (max_bandwidth / 8)
         max_communication_duration = total_data / (min_bandwidth / 8)
-        communication_deadline = (min_communication_duration + max_communication_duration) / 2 / len(
-            self.ecc.get_node_ids_by_layer("DEVICE"))
+        communication_deadline = (min_communication_duration + max_communication_duration) / 2
 
         # STEP3: Consider max between STEP1 and STEP2 as deadline.
         self.deadline = max(computation_deadline, communication_deadline) * coeff
