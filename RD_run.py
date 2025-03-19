@@ -1,6 +1,6 @@
 from src.main import run
-from data.configs.runners.ChainOfTaskGraphs.static_dynamic import run_configs as reg_conf
-from data.configs.runners.ChainOfTaskGraphs.symmetric import run_configs as sym_conf
+from data.configs.runners.RandomDAGs.static_dynamic import run_configs as reg_conf
+from data.configs.runners.RandomDAGs.symmetric import run_configs as sym_conf
 
 import sys
 import time
