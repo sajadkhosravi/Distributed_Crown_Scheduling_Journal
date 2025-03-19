@@ -70,72 +70,6 @@ run_configs = [
         ],
         "level": 2
     },
-    # {
-    #     "id": "SYMMETRIC4/STEP0",
-    #     "env": "STRICT",
-    #     "env_size": "MEDIUM",
-    #     "output_dir": output_dir,
-    #     "method": "ILP",
-    #     "deadline": deadline,
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 1
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP1",
-    #     "env": "STRICT",
-    #     "env_size": "MEDIUM",
-    #     "output_dir": output_dir,
-    #     "method": "ILP",
-    #     "deadline": deadline,
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 1
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP2",
-    #     "env": "STRICT",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "ILP",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 3
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP3",
-    #     "env": "STRICT",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "ILP",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 4
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "RELAXED",
@@ -204,70 +138,6 @@ run_configs = [
         ],
         "level": 2
     },
-    # {
-    #     "id": "SYMMETRIC4/STEP0",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "ILP",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 1
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP1",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "ILP",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 2
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP2",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "ILP",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 3
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP3",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "ILP",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 4
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "STRICT",
@@ -336,70 +206,6 @@ run_configs = [
         ],
         "level": 2
     },
-    # {
-    #     "id": "SYMMETRIC4/STEP0",
-    #     "env": "STRICT",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 1
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP1",
-    #     "env": "STRICT",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 2
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP2",
-    #     "env": "STRICT",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 3
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP3",
-    #     "env": "STRICT",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 4
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "RELAXED",
@@ -468,71 +274,6 @@ run_configs = [
         ],
         "level": 2
     },
-    # {
-    #     "id": "SYMMETRIC4/STEP0",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 1
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP1",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 2
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP2",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 3
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-    # {
-    #     "id": "SYMMETRIC4/STEP3",
-    #     "env": "RELAXED",
-    #     "output_dir": "./output/" + deadline + "/",
-    #     "method": "SAST",
-    #     "deadline_coeff": deadline_coeff[deadline],
-    #     "task_graphs": [
-    #         [
-    #             {
-    #                 "path": "./data/workflows/SDE/hautalatg_1_SDE.graphml",
-    #                 "instances": 4
-    #             }
-    #         ]
-    #     ],
-    #     "level": 4
-    # },
-
     {
         "id": "SYMMETRIC2/STEP0",
         "env": "STRICT",
@@ -604,7 +345,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP0",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
@@ -621,7 +362,7 @@ run_configs = [
     {
         "id": "SYMMETRIC4/STEP1",
         "env": "STRICT",
-        "env_size": "MEDIUM",
+        "env_size": "LARGE",
         "output_dir": output_dir,
         "method": "ILP",
         "deadline": deadline,
