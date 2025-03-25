@@ -74,6 +74,9 @@ def run(run_conf):
         "links_mapping_df": pd.DataFrame(),
         "node_status_df": pd.DataFrame()
     }
+    initial_deadline = 0.0
+    enable_const_deadline = 1 if run_conf["deadline_type"] == "CONST" else 0
+
     for step in range(len(run_conf["task_graphs"])):
         print(f'{step=}')
         for i in range(len(run_conf["task_graphs"][step])):
@@ -91,7 +94,9 @@ def run(run_conf):
             optimizer = StrictSAST(task_graph, ecc)
 
         deadline_coeff = CONFIG["deadline_coeff"][run_conf["deadline"]]
-        deadline = optimizer.set_deadline(deadline_coeff)
+        deadline = optimizer.set_deadline(deadline_coeff, initial_deadline * enable_const_deadline)
+        if initial_deadline == 0.0:
+            initial_deadline = deadline
         print(f'{deadline=}')
         previous_round_result = copy.deepcopy(opt_result)
         optimizer.initialize_variables(opt_result)

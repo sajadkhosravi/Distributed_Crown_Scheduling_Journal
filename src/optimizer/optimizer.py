@@ -36,7 +36,12 @@ class Optimizer:
         pwr = math.floor(math.log(procs / width, 2))
         return [i for i in range(2 ** pwr, 2 ** (pwr + 1))]
 
-    def set_deadline(self, coeff):
+    def set_deadline(self, coeff, preset_deadline=0.0):
+        if preset_deadline != 0:
+            # Keep deadline same as other rounds.
+            self.deadline = preset_deadline
+            return self.deadline
+
         # STEP1: Calculate required time for running all tasks on all devices in device layer.
         device_cores = self.ecc.nodes_spec["DEVICE"]["cores"]
         cloud_cores = self.ecc.nodes_spec["CLOUD"]["cores"]
