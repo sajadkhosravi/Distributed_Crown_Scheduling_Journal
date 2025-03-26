@@ -3,6 +3,7 @@ from src.optimizer.optimizerStatus import Status as OPT_STATUS
 import gurobipy as grb
 import pandas as pd
 import time
+import logging
 
 
 class RelaxedOptimizer(Optimizer):
@@ -13,6 +14,7 @@ class RelaxedOptimizer(Optimizer):
         # ---------------- Load Optimizer -----------------
         self.opt_model = grb.Model(name="MIP Model")
         self.opt_model.setParam('TimeLimit', timeout)
+        logging.getLogger('gurobipy').setLevel(logging.CRITICAL)
         # =================================================
 
     def initialize_variables(self, last_round_results):
@@ -44,10 +46,12 @@ class RelaxedOptimizer(Optimizer):
         for x_val_df_row in x_val_df.iterrows():
             row = x_val_df_row[1]
             if int(row["solution_value"]) == 1:
-                self.x_vars[int(row["node"]), int(row["group"]), int(row["task"]), int(row["frequency"])].setAttr(
-                    grb.GRB.Attr.UB, 1.0)
-                self.x_vars[int(row["node"]), int(row["group"]), int(row["task"]), int(row["frequency"])].setAttr(
-                    grb.GRB.Attr.LB, 1.0)
+                # Enable ILP to modify only DVFS levels.
+                self.opt_model.addConstr(
+                    grb.quicksum(self.x_vars[int(row["node"]), int(row["group"]), int(row["task"]), k]
+                                 for k in self.sets_K[int(row["node"])]) == 1,
+                    name="constraint_premapped_task_{0}_on_{1}".format(int(row["task"]), int(row["node"]))
+                )
 
         for y_val_df_row in y_val_df.iterrows():
             row = y_val_df_row[1]
@@ -412,7 +416,8 @@ class RelaxedOptimizer(Optimizer):
             time_df = pd.DataFrame({
                 "time": [opt_time],
                 "status": [status.value],
-                "objective_value": [self.opt_model.objVal]
+                "objective_value": [self.opt_model.objVal],
+                "deadline": [self.deadline]
             })
             return {
                 "status": status,
@@ -430,7 +435,8 @@ class RelaxedOptimizer(Optimizer):
             time_df = pd.DataFrame({
                 "time": [opt_time],
                 "status": [OPT_STATUS.INFEASIBLE.value],
-                "objective_value": [0.0]
+                "objective_value": [0.0],
+                "deadline": [self.deadline]
             })
             return {
                 "status": OPT_STATUS.INFEASIBLE,

@@ -1,8 +1,8 @@
 from src.component.architecture.node import Node
-from src.component.architecture.ecc import ECC
+from src.component.architecture.strict_ecc import StrictECC
 
 
-class RelaxedECC(ECC):
+class RelaxedECC(StrictECC):
     def __init__(self, resources):
         super().__init__(resources)
 

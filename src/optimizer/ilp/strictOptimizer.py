@@ -3,6 +3,7 @@ from src.optimizer.optimizerStatus import Status as OPT_STATUS
 import gurobipy as grb
 import pandas as pd
 import time
+import logging
 
 
 class StrictOptimizer(Optimizer):
@@ -13,6 +14,7 @@ class StrictOptimizer(Optimizer):
         # ---------------- Load Optimizer -----------------
         self.opt_model = grb.Model(name="MIP Model")
         self.opt_model.setParam('TimeLimit', timeout)
+        logging.getLogger('gurobipy').setLevel(logging.CRITICAL)
         # =================================================
 
     def initialize_variables(self, last_round_results):
@@ -400,7 +402,8 @@ class StrictOptimizer(Optimizer):
             time_df = pd.DataFrame({
                 "time": [opt_time],
                 "status": [status.value],
-                "objective_value": [self.opt_model.objVal]
+                "objective_value": [self.opt_model.objVal],
+                "deadline": [self.deadline]
             })
             return {
                 "status": status,
@@ -418,7 +421,8 @@ class StrictOptimizer(Optimizer):
             time_df = pd.DataFrame({
                 "time": [opt_time],
                 "status": [OPT_STATUS.INFEASIBLE.value],
-                "objective_value": [0.0]
+                "objective_value": [0.0],
+                "deadline": [self.deadline]
             })
             return {
                 "status": OPT_STATUS.INFEASIBLE,

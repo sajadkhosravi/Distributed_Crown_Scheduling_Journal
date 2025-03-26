@@ -1,26 +1,27 @@
 from src.component.architecture.node import Node
 
 
-class ECC:
+class StrictECC:
     def __init__(self, resources):
         # ------------ Load Nodes information ------------
         self.nodes = []
         self.layers = resources["layers"]
-        self.nodes_layers_mapping = {}
+        self.nodes_layers_mapping = {layer: [] for layer in self.layers}
         self.nodes_spec = resources["computation_resources"]
 
-        n_id = 0
-        for node_layer in resources["nodes"]:
-            self.nodes_layers_mapping[node_layer] = []
-            for i in range(resources["nodes"][node_layer]):
-                self.nodes.append(Node(n_id, node_layer + str(i), node_layer, self.layers.index(node_layer),
-                                       resources["computation_resources"][node_layer]))
-                self.nodes_layers_mapping[node_layer].append(n_id)
-                n_id += 1
+        # n_id = 0
+        # for node_layer in resources["nodes"]:
+        #     self.nodes_layers_mapping[node_layer] = []
+        #     for i in range(resources["nodes"][node_layer]):
+        #         self.nodes.append(Node(n_id, node_layer + str(i), node_layer, self.layers.index(node_layer),
+        #                                resources["computation_resources"][node_layer]))
+        #         self.nodes_layers_mapping[node_layer].append(n_id)
+        #         n_id += 1
         # =================================================
 
         # ------------ Load communication links information ------------
-        self.network_links = resources["communication_resources"]["network_links"]
+        self.network_links = []
+        # self.network_links = resources["communication_resources"]["network_links"]
         self.bandwidth_device_to_edge = resources["communication_resources"]["bandwidth_device_to_edge"]
         self.power_device_to_edge = resources["communication_resources"]["power_device_to_edge"]
         self.bandwidth_edge_to_cloud = resources["communication_resources"]["bandwidth_edge_to_cloud"]
@@ -31,6 +32,31 @@ class ECC:
         self.upload_bandwidth_edge_cloud = resources["communication_resources"]["upload_bandwidth_edge_cloud"]
         self.download_bandwidth_cloud = resources["communication_resources"]["download_bandwidth_cloud"]
         # =================================================
+
+    def add_multiple_nodes(self, nodes):
+        n_id = len(self.nodes)
+        for node_layer in nodes:
+            if nodes[node_layer]["type"] == "ADD":
+                for i in range(nodes[node_layer]["count"]):
+                    self.nodes.append(Node(n_id, node_layer + str(i), node_layer, self.layers.index(node_layer), self.nodes_spec[node_layer]))
+                    self.nodes_layers_mapping[node_layer].append(n_id)
+                    n_id += 1
+                if "frequency" in nodes[node_layer] and len(nodes[node_layer]["frequency"]) > 0:
+                    for node_id in self.nodes_layers_mapping[node_layer]:
+                        self.nodes[node_id].frequencies = self.nodes[node_id].frequencies + nodes[node_layer]["frequency"]
+                        for op in nodes[node_layer]["powers"]:
+                            self.nodes[node_id].powers[op] = self.nodes[node_id].powers[op] + nodes[node_layer]["powers"][op]
+
+    def add_multiple_links(self, links):
+        layer_identifiers = {
+            "D": "DEVICE",
+            "E": "EDGE",
+            "C": "CLOUD"
+        }
+        for src, dest in links:
+            src_id = self.nodes_layers_mapping[layer_identifiers[src[0]]][int(src[1:])]
+            dest_id = self.nodes_layers_mapping[layer_identifiers[dest[0]]][int(dest[1:])]
+            self.network_links.append((src_id, dest_id))
 
     def add_node(self, layer, node):
         node.id = len(self.nodes)
