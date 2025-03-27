@@ -1,31 +1,29 @@
 #!/bin/bash
 
-LOGFILE="script_log.txt"
+LOGFILE="combinations_log.txt"
 > "$LOGFILE"  # Clear previous log file
 
-# Validate arguments
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 <start_index> <end_index>"
-    exit 1
-fi
+options1=("SAME" "ADD_EDGE")
+options2=("STRICT" "RELAXED")
+options3=("LOOSE" "MODERATE" "TIGHT")
+options4=("CONST" "DYNAMIC")
+options5=("ILP" "SAST")
 
-START_INDEX=$1
-END_INDEX=$2
-
-MODES=("REGULAR" "SYMMETRIC")
-scripts=("CoT_run.py" "ITG_run.py" "RD_run.py" "SDE_run.py")
-
-for MODE in "${MODES[@]}"; do
-    for script in "${scripts[@]}"; do
-        echo "Running $script with mode: $MODE, start_index: $START_INDEX, end_index: $END_INDEX" | tee -a "$LOGFILE"
-        python "$script" "$MODE" "$START_INDEX" "$END_INDEX"
-
-        if [ $? -eq 0 ]; then
-            echo "$script completed successfully for mode: $MODE" | tee -a "$LOGFILE"
-        else
-            echo "$script encountered an error for mode: $MODE" | tee -a "$LOGFILE"
-        fi
-
-        echo "------------------------" >> "$LOGFILE"
+for opt1 in "${options1[@]}"; do
+  for opt2 in "${options2[@]}"; do
+    for opt3 in "${options3[@]}"; do
+      for opt4 in "${options4[@]}"; do
+        for opt5 in "${options5[@]}"; do
+          echo "Running: python3 run.py $opt1 $opt2 $opt3 $opt4 $opt5" | tee -a "$LOGFILE"
+          python3 SDE_run.py "$opt1" "$opt2" "$opt3" "$opt4" "$opt5"
+          if [ $? -eq 0 ]; then
+              echo "Success: $opt1 $opt2 $opt3 $opt4 $opt5" | tee -a "$LOGFILE"
+          else
+              echo "Failed:  $opt1 $opt2 $opt3 $opt4 $opt5" | tee -a "$LOGFILE"
+          fi
+          echo "----------------------------------------" >> "$LOGFILE"
+        done
+      done
     done
+  done
 done
