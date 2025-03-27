@@ -62,6 +62,7 @@ if __name__ == "__main__":
 
         for run_config in config.run_configs:
             run_config["output_dir"] = run_config["output_dir"].format(TIME=str(timestamp),
+                                                                       DEADLINE_TYPE=run_config["deadline_type"],
                                                                        DEADLINE=run_config["deadline"],
                                                                        ENV=run_config["env"],
                                                                        METHOD=run_config["method"],
