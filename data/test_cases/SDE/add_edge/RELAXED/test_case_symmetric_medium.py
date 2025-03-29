@@ -3,7 +3,7 @@ class Config:
     deadline_type = "CONST"
 
     data_path = "./data/workflows/SDE/"
-    output_dir = "./output/{TIME}/same_arch/{DEADLINE_TYPE}/{DEADLINE}/{ENV}_{METHOD}/{METHOD_TYPE}/"
+    output_dir = "./output/{TIME}/{ENV_SIZE}/add_edge/{DEADLINE_TYPE}/{DEADLINE}/{ENV}_{METHOD}/{METHOD_TYPE}/"
 
     method = "ILP"
 
@@ -18,6 +18,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -63,6 +64,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -71,7 +73,7 @@ class Config:
                             "type": "ADD"
                         },
                         "EDGE": {
-                            "count": 1,
+                            "count": 2,
                             "type": "ADD"
                         },
                         "DEVICE": {
@@ -81,12 +83,15 @@ class Config:
                     },
                     "links": [
                         # EDGE -> CLOUD
-                        ("E0", "C0"),
+                        ("E0", "C0"), ("E1", "C0"),
 
                         # EDGE -> EDGE
+                        ("E0", "E1"),
+                        ("E1", "E0"),
 
                         # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
+                        ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
                     ]
                 },
                 "steps": [
@@ -108,6 +113,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -116,7 +122,7 @@ class Config:
                             "type": "ADD"
                         },
                         "EDGE": {
-                            "count": 1,
+                            "count": 3,
                             "type": "ADD"
                         },
                         "DEVICE": {
@@ -127,13 +133,16 @@ class Config:
                     "links": [
 
                         # EDGE -> CLOUD
-                        ("E0", "C0"),
+                        ("E0", "C0"), ("E1", "C0"), ("E2", "C0"),
 
                         # EDGE -> EDGE
+                        ("E0", "E1"), ("E1", "E2"),
+                        ("E1", "E0"), ("E2", "E1"),
 
                         # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
-                        ("D6", "E0"), ("D7", "E0"), ("D8", "E0"),
+                        ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
+                        ("D6", "E2"), ("D7", "E2"), ("D8", "E2"),
                     ]
                 },
                 "steps": [
@@ -155,6 +164,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -163,7 +173,7 @@ class Config:
                             "type": "ADD"
                         },
                         "EDGE": {
-                            "count": 1,
+                            "count": 4,
                             "type": "ADD"
                         },
                         "DEVICE": {
@@ -173,13 +183,17 @@ class Config:
                     },
                     "links": [
                         # EDGE -> CLOUD
-                        ("E0", "C0"),
+                        ("E0", "C0"), ("E1", "C0"), ("E2", "C0"), ("E3", "C0"),
 
                         # EDGE -> EDGE
+                        ("E0", "E1"), ("E1", "E2"), ("E2", "E3"),
+                        ("E1", "E0"), ("E2", "E1"), ("E3", "E2"),
 
                         # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
-                        ("D6", "E0"), ("D7", "E0"), ("D8", "E0"), ("D9", "E0"), ("D10", "E0"), ("D11", "E0"),
+                        ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
+                        ("D6", "E2"), ("D7", "E2"), ("D8", "E2"), ("D9", "E2"), ("D10", "E2"), ("D11", "E2"),
+                        ("D6", "E3"), ("D7", "E3"), ("D8", "E3"), ("D9", "E3"), ("D10", "E3"), ("D11", "E3"),
                     ]
                 },
                 "steps": [

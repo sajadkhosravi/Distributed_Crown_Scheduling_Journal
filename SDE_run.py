@@ -1,12 +1,12 @@
 from data.configs.optimizer_config import CONFIG
-from data.test_cases.SDE.same_arch.STRICT.test_case_static_dynamic import config as same_arch_strict_static_dynamic
-from data.test_cases.SDE.same_arch.STRICT.test_case_symmetric import config as same_arch_strict_symmetric
-from data.test_cases.SDE.same_arch.RELAXED.test_case_static_dynamic import config as same_arch_relaxed_static_dynamic
-from data.test_cases.SDE.same_arch.RELAXED.test_case_symmetric import config as same_arch_relaxed_symmetric
-from data.test_cases.SDE.add_edge.STRICT.test_case_static_dynamic import config as add_edge_strict_static_dynamic
-from data.test_cases.SDE.add_edge.STRICT.test_case_symmetric import config as add_edge_strict_symmetric
-from data.test_cases.SDE.add_edge.RELAXED.test_case_static_dynamic import config as add_edge_relaxed_static_dynamic
-from data.test_cases.SDE.add_edge.RELAXED.test_case_symmetric import config as add_edge_relaxed_symmetric
+from data.test_cases.SDE.same_arch.STRICT.test_case_static_dynamic_medium import config as same_arch_strict_static_dynamic_medium
+from data.test_cases.SDE.same_arch.STRICT.test_case_symmetric_medium import config as same_arch_strict_symmetric_medium
+from data.test_cases.SDE.same_arch.RELAXED.test_case_static_dynamic_medium import config as same_arch_relaxed_static_dynamic_medium
+from data.test_cases.SDE.same_arch.RELAXED.test_case_symmetric_medium import config as same_arch_relaxed_symmetric_medium
+from data.test_cases.SDE.add_edge.STRICT.test_case_static_dynamic_medium import config as add_edge_strict_static_dynamic_medium
+from data.test_cases.SDE.add_edge.STRICT.test_case_symmetric_medium import config as add_edge_strict_symmetric_medium
+from data.test_cases.SDE.add_edge.RELAXED.test_case_static_dynamic_medium import config as add_edge_relaxed_static_dynamic_medium
+from data.test_cases.SDE.add_edge.RELAXED.test_case_symmetric_medium import config as add_edge_relaxed_symmetric_medium
 
 import time
 import sys
@@ -28,22 +28,22 @@ if __name__ == "__main__":
     configs = {
         "SAME": {
             "STRICT": {
-                "STATIC_DYNAMIC": same_arch_strict_static_dynamic,
-                "SYMMETRIC": same_arch_strict_symmetric
+                "STATIC_DYNAMIC": same_arch_strict_static_dynamic_medium,
+                "SYMMETRIC": same_arch_strict_symmetric_medium
             },
             "RELAXED": {
-                "STATIC_DYNAMIC": same_arch_relaxed_static_dynamic,
-                "SYMMETRIC": same_arch_relaxed_symmetric
+                "STATIC_DYNAMIC": same_arch_relaxed_static_dynamic_medium,
+                "SYMMETRIC": same_arch_relaxed_symmetric_medium
             }
         },
         "ADD_EDGE": {
             "STRICT": {
-                "STATIC_DYNAMIC": add_edge_strict_static_dynamic,
-                "SYMMETRIC": add_edge_strict_symmetric
+                "STATIC_DYNAMIC": add_edge_strict_static_dynamic_medium,
+                "SYMMETRIC": add_edge_strict_symmetric_medium
             },
             "RELAXED": {
-                "STATIC_DYNAMIC": add_edge_relaxed_static_dynamic,
-                "SYMMETRIC": add_edge_relaxed_symmetric
+                "STATIC_DYNAMIC": add_edge_relaxed_static_dynamic_medium,
+                "SYMMETRIC": add_edge_relaxed_symmetric_medium
             }
         }
     }

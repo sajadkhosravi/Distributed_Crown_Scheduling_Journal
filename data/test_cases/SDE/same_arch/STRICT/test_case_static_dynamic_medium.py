@@ -3,7 +3,7 @@ class Config:
     deadline_type = "CONST"
 
     data_path = "./data/workflows/SDE/"
-    output_dir = "./output/{TIME}/add_edge/{DEADLINE_TYPE}/{DEADLINE}/{ENV}_{METHOD}/{METHOD_TYPE}/"
+    output_dir = "./output/{TIME}/same_arch/{DEADLINE_TYPE}/{DEADLINE}/{ENV}_{METHOD}/{METHOD_TYPE}/"
 
     method = "ILP"
 
@@ -12,13 +12,7 @@ class Config:
         return [
             {
                 "id": "DYNAMIC_2_4_6_8",
-                "env": "RELAXED",
-                "output_dir": self.output_dir,
-                "method": self.method,
-                "method_type": "DYNAMIC",
-                "deadline": self.deadline,
-                "deadline_type": self.deadline_type,
-                "base_run_config": "DYNAMIC_2_4_6_8",
+                "env": "STRICT",
                 "sys_arch": {
                     "nodes": {
                         "CLOUD": {
@@ -38,15 +32,17 @@ class Config:
                         # EDGE -> CLOUD
                         ("E0", "C0"), ("E1", "C0"),
 
-                        # EDGE -> EDGE
-                        ("E0", "E1"),
-                        ("E1", "E0"),
-
                         # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
                         ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
                     ]
                 },
+                "output_dir": self.output_dir,
+                "method": self.method,
+                "method_type": "DYNAMIC",
+                "deadline": self.deadline,
+                "deadline_type": self.deadline_type,
+                "base_run_config": "DYNAMIC_2_4_6_8",
                 "steps": [
                     {
                         "task_graph": [
@@ -69,22 +65,13 @@ class Config:
                                     "count": 6,
                                     "type": "ADD"
                                 },
-                                "EDGE": {
-                                    "count": 2,
-                                    "type": "ADD"
-                                },
                             },
                             "links": [
                                 # EDGE -> CLOUD
-                                ("E2", "C0"), ("E3", "C0"),
-
-                                # EDGE -> EDGE
-                                ("E1", "E2"), ("E2", "E3"),
-                                ("E2", "E1"), ("E3", "E2"),
 
                                 # DEVICE -> EDGE
-                                ("D6", "E2"), ("D7", "E2"), ("D8", "E2"), ("D9", "E2"), ("D10", "E2"), ("D11", "E2"),
-                                ("D6", "E3"), ("D7", "E3"), ("D8", "E3"), ("D9", "E3"), ("D10", "E3"), ("D11", "E3"),
+                                ("D6", "E0"), ("D7", "E0"), ("D8", "E0"), ("D9", "E0"), ("D10", "E0"), ("D11", "E0"),
+                                ("D6", "E1"), ("D7", "E1"), ("D8", "E1"), ("D9", "E1"), ("D10", "E1"), ("D11", "E1"),
                             ]
                         },
                     },
@@ -101,24 +88,15 @@ class Config:
                                     "count": 6,
                                     "type": "ADD"
                                 },
-                                "EDGE": {
-                                    "count": 2,
-                                    "type": "ADD"
-                                }
                             },
                             "links": [
                                 # EDGE -> CLOUD
-                                ("E4", "C0"), ("E5", "C0"),
-
-                                # EDGE -> EDGE
-                                ("E3", "E4"), ("E4", "E5"),
-                                ("E4", "E3"), ("E5", "E4"),
 
                                 # DEVICE -> EDGE
-                                ("D12", "E4"), ("D13", "E4"), ("D14", "E4"), ("D15", "E4"), ("D16", "E4"),
-                                ("D17", "E4"),
-                                ("D12", "E5"), ("D13", "E5"), ("D14", "E5"), ("D15", "E5"), ("D16", "E5"),
-                                ("D17", "E5"),
+                                ("D12", "E0"), ("D13", "E0"), ("D14", "E0"), ("D15", "E0"), ("D16", "E0"),
+                                ("D17", "E0"),
+                                ("D12", "E1"), ("D13", "E1"), ("D14", "E1"), ("D15", "E1"), ("D16", "E1"),
+                                ("D17", "E1"),
                             ]
                         },
                     },
@@ -135,24 +113,15 @@ class Config:
                                     "count": 6,
                                     "type": "ADD"
                                 },
-                                "EDGE": {
-                                    "count": 2,
-                                    "type": "ADD"
-                                }
                             },
                             "links": [
                                 # EDGE -> CLOUD
-                                ("E6", "C0"), ("E7", "C0"),
-
-                                # EDGE -> EDGE
-                                ("E5", "E6"), ("E6", "E7"),
-                                ("E6", "E5"), ("E7", "E6"),
 
                                 # DEVICE -> EDGE
-                                ("D18", "E6"), ("D19", "E6"), ("D20", "E6"), ("D21", "E6"), ("D22", "E6"),
-                                ("D23", "E6"),
-                                ("D18", "E7"), ("D19", "E7"), ("D20", "E7"), ("D21", "E7"), ("D22", "E7"),
-                                ("D23", "E7"),
+                                ("D18", "E0"), ("D19", "E0"), ("D20", "E0"), ("D21", "E0"), ("D22", "E0"),
+                                ("D23", "E0"),
+                                ("D18", "E1"), ("D19", "E1"), ("D20", "E1"), ("D21", "E1"), ("D22", "E1"),
+                                ("D23", "E1"),
                             ]
                         },
                     },
@@ -160,7 +129,7 @@ class Config:
             },
             {
                 "id": "STATIC_4",
-                "env": "RELAXED",
+                "env": "STRICT",
                 "output_dir": self.output_dir + "/STEP1/",
                 "method": self.method,
                 "method_type": "STATIC",
@@ -174,7 +143,7 @@ class Config:
                             "type": "ADD"
                         },
                         "EDGE": {
-                            "count": 4,
+                            "count": 2,
                             "type": "ADD"
                         },
                         "DEVICE": {
@@ -184,17 +153,13 @@ class Config:
                     },
                     "links": [
                         # EDGE -> CLOUD
-                        ("E0", "C0"), ("E1", "C0"), ("E2", "C0"), ("E3", "C0"),
-
-                        # EDGE -> EDGE
-                        ("E0", "E1"), ("E1", "E2"), ("E2", "E3"),
-                        ("E1", "E0"), ("E2", "E1"), ("E3", "E2"),
+                        ("E0", "C0"), ("E1", "C0"),
 
                         # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
                         ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
-                        ("D6", "E2"), ("D7", "E2"), ("D8", "E2"), ("D9", "E2"), ("D10", "E2"), ("D11", "E2"),
-                        ("D6", "E3"), ("D7", "E3"), ("D8", "E3"), ("D9", "E3"), ("D10", "E3"), ("D11", "E3"),
+                        ("D6", "E0"), ("D7", "E0"), ("D8", "E0"), ("D9", "E0"), ("D10", "E0"), ("D11", "E0"),
+                        ("D6", "E1"), ("D7", "E1"), ("D8", "E1"), ("D9", "E1"), ("D10", "E1"), ("D11", "E1"),
                     ]
                 },
                 "steps": [
@@ -210,7 +175,7 @@ class Config:
             },
             {
                 "id": "STATIC_6",
-                "env": "RELAXED",
+                "env": "STRICT",
                 "output_dir": self.output_dir + "/STEP2/",
                 "method": self.method,
                 "method_type": "STATIC",
@@ -224,7 +189,7 @@ class Config:
                             "type": "ADD"
                         },
                         "EDGE": {
-                            "count": 6,
+                            "count": 2,
                             "type": "ADD"
                         },
                         "DEVICE": {
@@ -233,21 +198,16 @@ class Config:
                         },
                     },
                     "links": [
+                        # EDGE -> CLOUD
+                        ("E0", "C0"), ("E1", "C0"),
 
                         # EDGE -> CLOUD
-                        ("E0", "C0"), ("E1", "C0"), ("E2", "C0"), ("E3", "C0"), ("E4", "C0"), ("E5", "C0"),
-
-                        # EDGE -> EDGE
-                        ("E0", "E1"), ("E1", "E2"), ("E2", "E3"), ("E3", "E4"), ("E4", "E5"),
-                        ("E1", "E0"), ("E2", "E1"), ("E3", "E2"), ("E4", "E3"), ("E5", "E4"),
-
-                        # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
                         ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
-                        ("D6", "E2"), ("D7", "E2"), ("D8", "E2"), ("D9", "E2"), ("D10", "E2"), ("D11", "E2"),
-                        ("D6", "E3"), ("D7", "E3"), ("D8", "E3"), ("D9", "E3"), ("D10", "E3"), ("D11", "E3"),
-                        ("D12", "E4"), ("D13", "E4"), ("D14", "E4"), ("D15", "E4"), ("D16", "E4"), ("D17", "E4"),
-                        ("D12", "E5"), ("D13", "E5"), ("D14", "E5"), ("D15", "E5"), ("D16", "E5"), ("D17", "E5"),
+                        ("D6", "E0"), ("D7", "E0"), ("D8", "E0"), ("D9", "E0"), ("D10", "E0"), ("D11", "E0"),
+                        ("D6", "E1"), ("D7", "E1"), ("D8", "E1"), ("D9", "E1"), ("D10", "E1"), ("D11", "E1"),
+                        ("D12", "E0"), ("D13", "E0"), ("D14", "E0"), ("D15", "E0"), ("D16", "E0"), ("D17", "E0"),
+                        ("D12", "E1"), ("D13", "E1"), ("D14", "E1"), ("D15", "E1"), ("D16", "E1"), ("D17", "E1"),
                     ]
                 },
                 "steps": [
@@ -263,7 +223,7 @@ class Config:
             },
             {
                 "id": "STATIC_8",
-                "env": "RELAXED",
+                "env": "STRICT",
                 "output_dir": self.output_dir + "/STEP3/",
                 "method": self.method,
                 "method_type": "STATIC",
@@ -277,7 +237,7 @@ class Config:
                             "type": "ADD"
                         },
                         "EDGE": {
-                            "count": 8,
+                            "count": 2,
                             "type": "ADD"
                         },
                         "DEVICE": {
@@ -287,24 +247,17 @@ class Config:
                     },
                     "links": [
                         # EDGE -> CLOUD
-                        ("E0", "C0"), ("E1", "C0"), ("E2", "C0"), ("E3", "C0"), ("E4", "C0"), ("E5", "C0"),
-                        ("E6", "C0"), ("E7", "C0"),
-
-                        # EDGE -> EDGE
-                        ("E0", "E1"), ("E1", "E2"), ("E2", "E3"), ("E3", "E4"), ("E4", "E5"), ("E5", "E6"),
-                        ("E6", "E7"),
-                        ("E1", "E0"), ("E2", "E1"), ("E3", "E2"), ("E4", "E3"), ("E5", "E4"), ("E6", "E5"),
-                        ("E7", "E6"),
+                        ("E0", "C0"), ("E1", "C0"),
 
                         # DEVICE -> EDGE
                         ("D0", "E0"), ("D1", "E0"), ("D2", "E0"), ("D3", "E0"), ("D4", "E0"), ("D5", "E0"),
                         ("D0", "E1"), ("D1", "E1"), ("D2", "E1"), ("D3", "E1"), ("D4", "E1"), ("D5", "E1"),
-                        ("D6", "E2"), ("D7", "E2"), ("D8", "E2"), ("D9", "E2"), ("D10", "E2"), ("D11", "E2"),
-                        ("D6", "E3"), ("D7", "E3"), ("D8", "E3"), ("D9", "E3"), ("D10", "E3"), ("D11", "E3"),
-                        ("D12", "E4"), ("D13", "E4"), ("D14", "E4"), ("D15", "E4"), ("D16", "E4"), ("D17", "E4"),
-                        ("D12", "E5"), ("D13", "E5"), ("D14", "E5"), ("D15", "E5"), ("D16", "E5"), ("D17", "E5"),
-                        ("D18", "E6"), ("D19", "E6"), ("D20", "E6"), ("D21", "E6"), ("D22", "E6"), ("D23", "E6"),
-                        ("D18", "E7"), ("D19", "E7"), ("D20", "E7"), ("D21", "E7"), ("D22", "E7"), ("D23", "E7"),
+                        ("D6", "E0"), ("D7", "E0"), ("D8", "E0"), ("D9", "E0"), ("D10", "E0"), ("D11", "E0"),
+                        ("D6", "E1"), ("D7", "E1"), ("D8", "E1"), ("D9", "E1"), ("D10", "E1"), ("D11", "E1"),
+                        ("D12", "E0"), ("D13", "E0"), ("D14", "E0"), ("D15", "E0"), ("D16", "E0"), ("D17", "E0"),
+                        ("D12", "E1"), ("D13", "E1"), ("D14", "E1"), ("D15", "E1"), ("D16", "E1"), ("D17", "E1"),
+                        ("D18", "E0"), ("D19", "E0"), ("D20", "E0"), ("D21", "E0"), ("D22", "E0"), ("D23", "E0"),
+                        ("D18", "E1"), ("D19", "E1"), ("D20", "E1"), ("D21", "E1"), ("D22", "E1"), ("D23", "E1"),
                     ]
                 },
                 "steps": [

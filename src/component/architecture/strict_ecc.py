@@ -33,12 +33,12 @@ class StrictECC:
         self.download_bandwidth_cloud = resources["communication_resources"]["download_bandwidth_cloud"]
         # =================================================
 
-    def add_multiple_nodes(self, nodes):
+    def add_multiple_nodes(self, nodes, symmetric_level=1):
         n_id = len(self.nodes)
         for node_layer in nodes:
             if nodes[node_layer]["type"] == "ADD":
                 for i in range(nodes[node_layer]["count"]):
-                    self.nodes.append(Node(n_id, node_layer + str(i), node_layer, self.layers.index(node_layer), self.nodes_spec[node_layer]))
+                    self.nodes.append(Node(n_id, node_layer + str(i), node_layer, self.layers.index(node_layer), self.nodes_spec[node_layer], symmetric_level))
                     self.nodes_layers_mapping[node_layer].append(n_id)
                     n_id += 1
                 if "frequency" in nodes[node_layer] and len(nodes[node_layer]["frequency"]) > 0:

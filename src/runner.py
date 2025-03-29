@@ -16,7 +16,7 @@ import copy
 
 
 class Runner:
-    def __init__(self, config, env_str, deadline, deadline_type):
+    def __init__(self, config, env_str, deadline, deadline_type, symmetric_level=1):
         self.opt_timeout = config["timeout"]
         self.deadline = deadline
         self.deadline_coeff = config["deadline_coeff"][deadline]
@@ -25,6 +25,7 @@ class Runner:
         self.env = env_str
         self.init_sys_arch = {}
         self.env_config = config["env"]
+        self.symmetrical_level = symmetric_level
         ecc_config = {
             "STRICT": StrictECC,
             "RELAXED": RelaxedECC
@@ -55,13 +56,13 @@ class Runner:
 
     def initialize_sys_arch(self, sys_arch):
         self.init_sys_arch = sys_arch
-        self.ecc.add_multiple_nodes(sys_arch["nodes"])
+        self.ecc.add_multiple_nodes(sys_arch["nodes"], symmetric_level=self.symmetrical_level)
         self.ecc.add_multiple_links(sys_arch["links"])
 
     def reset_sys_arch(self):
         self.ecc.nodes = []
         self.ecc.network_links = []
-        self.ecc.add_multiple_nodes(self.init_sys_arch["nodes"])
+        self.ecc.add_multiple_nodes(self.init_sys_arch["nodes"], symmetric_level=self.symmetrical_level)
         self.ecc.add_multiple_links(self.init_sys_arch["links"])
 
     def run(self, run_conf, preset_deadline=0.0):
@@ -85,17 +86,13 @@ class Runner:
                     self.task_graph.add_tasks(tg)
 
             if "sys_arch" in steps[step]:
-                self.ecc.add_multiple_nodes(steps[step]["sys_arch"]["nodes"])
+                self.ecc.add_multiple_nodes(steps[step]["sys_arch"]["nodes"], symmetric_level=self.symmetrical_level)
                 self.ecc.add_multiple_links(steps[step]["sys_arch"]["links"])
 
             optimizer = self.optimizers[method][self.env](self.task_graph, self.ecc, self.opt_timeout)
-            if "SYMMETRIC" in method_type:
-                symmetric_level = run_conf["level"]
-            else:
-                symmetric_level = 1
             deadline = optimizer.set_deadline(
                 self.deadline_coeff,
-                symmetric_level=symmetric_level,
+                symmetric_level=self.symmetrical_level,
                 preset_deadline=initial_deadline * self.enable_const_deadline)
 
             deadlines.append(deadline)
@@ -113,7 +110,7 @@ class Runner:
 
             if "SYMMETRIC" in method_type:
                 opt_result = optimizer.get_symmetrical_results(opt_info["status"], opt_info["opt_time"],
-                                                               symmetric_level)
+                                                               self.symmetrical_level)
             else:
                 opt_result = optimizer.get_results(opt_info["status"], opt_info["opt_time"])
 

@@ -1,13 +1,19 @@
 import math
 
 class Node:
-    def __init__(self, n_id=-1, name="", layer="", layer_idx=-1, spec=None):
+    def __init__(self, n_id=-1, name="", layer="", layer_idx=-1, spec=None, symmetric_level=1):
         self.id = n_id
         self.name = name
         self.type = spec["type"]
         self.layer = layer
         self.layer_idx = layer_idx
-        self.cores = spec["cores"]
+        if layer == "CLOUD":
+            if symmetric_level == 0 or spec["cores"] // symmetric_level < 1:
+                self.cores = 1
+            else:
+                self.cores = spec["cores"] // symmetric_level
+        else:
+            self.cores = spec["cores"]
         self.powers = spec["powers"]
         self.execution_time_multipliers = spec["execution_time_multipliers"]
         self.frequencies = spec["frequencies"]
