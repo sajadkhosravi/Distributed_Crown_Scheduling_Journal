@@ -13,11 +13,12 @@ class Config:
             {
                 "id": "SYMMETRIC_1",
                 "env": "STRICT",
-                "output_dir": self.output_dir + "/STEP1/",
+                "output_dir": self.output_dir + "/STEP0/",
                 "method": self.method,
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -61,6 +62,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -105,6 +107,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -150,6 +153,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {

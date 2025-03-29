@@ -36,7 +36,7 @@ class Optimizer:
         pwr = math.floor(math.log(procs / width, 2))
         return [i for i in range(2 ** pwr, 2 ** (pwr + 1))]
 
-    def set_deadline(self, coeff, preset_deadline=0.0):
+    def set_deadline(self, coeff, symmetric_level=1, preset_deadline=0.0):
         if preset_deadline != 0:
             # Keep deadline same as other rounds.
             self.deadline = preset_deadline
@@ -59,7 +59,7 @@ class Optimizer:
         communication_deadline = (min_communication_duration + max_communication_duration) / 2
 
         # STEP3: Consider max between STEP1 and STEP2 as deadline.
-        self.deadline = max(computation_deadline, communication_deadline) * coeff
+        self.deadline = max(computation_deadline, communication_deadline) * coeff * symmetric_level
 
         return self.deadline
 

@@ -64,19 +64,20 @@ class Runner:
         self.ecc.add_multiple_nodes(self.init_sys_arch["nodes"])
         self.ecc.add_multiple_links(self.init_sys_arch["links"])
 
-    def run(self, run_conf):
+    def run(self, run_conf, preset_deadline=0.0):
         steps = run_conf["steps"]
         method = run_conf["method"]
         method_type = run_conf["method_type"]
 
         logging.info(f'Running {run_conf["id"]} by {self.env}_{method}_{method_type}...')
 
-        initial_deadline = 0.0
+        initial_deadline = preset_deadline
         opt_result = {
             "mapping_df": pd.DataFrame(),
             "links_mapping_df": pd.DataFrame(),
             "node_status_df": pd.DataFrame()
         }
+        deadlines = []
         for step in range(len(steps)):
             for app_idx in range(len(steps[step]["task_graph"])):
                 for j in range(steps[step]["task_graph"][app_idx]["instances"]):
@@ -88,7 +89,16 @@ class Runner:
                 self.ecc.add_multiple_links(steps[step]["sys_arch"]["links"])
 
             optimizer = self.optimizers[method][self.env](self.task_graph, self.ecc, self.opt_timeout)
-            deadline = optimizer.set_deadline(self.deadline_coeff, initial_deadline * self.enable_const_deadline)
+            if "SYMMETRIC" in method_type:
+                symmetric_level = run_conf["level"]
+            else:
+                symmetric_level = 1
+            deadline = optimizer.set_deadline(
+                self.deadline_coeff,
+                symmetric_level=symmetric_level,
+                preset_deadline=initial_deadline * self.enable_const_deadline)
+
+            deadlines.append(deadline)
             if initial_deadline == 0.0:
                 initial_deadline = deadline
 
@@ -103,7 +113,7 @@ class Runner:
 
             if "SYMMETRIC" in method_type:
                 opt_result = optimizer.get_symmetrical_results(opt_info["status"], opt_info["opt_time"],
-                                                               run_conf["level"])
+                                                               symmetric_level)
             else:
                 opt_result = optimizer.get_results(opt_info["status"], opt_info["opt_time"])
 
@@ -113,3 +123,7 @@ class Runner:
                 opt_result = previous_round_result
 
             logging.info(f'Optimizer: {self.env}_{method}_{method_type} Status: {opt_info["status"].value}')
+
+        return {
+            "deadlines": deadlines
+        }

@@ -60,6 +60,7 @@ if __name__ == "__main__":
         config.deadline_type = deadline_type
         config.method = method
 
+        preset_deadlines = {}
         for run_config in config.run_configs:
             run_config["output_dir"] = run_config["output_dir"].format(TIME=str(timestamp),
                                                                        DEADLINE_TYPE=run_config["deadline_type"],
@@ -67,7 +68,16 @@ if __name__ == "__main__":
                                                                        ENV=run_config["env"],
                                                                        METHOD=run_config["method"],
                                                                        METHOD_TYPE=run_config["method_type"])
+            if deadline_type == "CONST":
+                if run_config["base_run_config"] == run_config["id"]:
+                    preset_deadline = 0.0
+                else:
+                    preset_deadline = preset_deadlines[run_config["base_run_config"]]
+            else:
+                preset_deadline = 0.0
             runner = Runner(CONFIG, run_config["env"], run_config["deadline"], run_config["deadline_type"])
             runner.initialize_sys_arch(run_config["sys_arch"])
-            runner.run(run_config)
+            deadlines = runner.run(run_config, preset_deadline=preset_deadline)
+            if deadline_type == "CONST" and run_config["base_run_config"] == run_config["id"]:
+                preset_deadlines[run_config["id"]] = deadlines["deadlines"][0]
 

@@ -18,6 +18,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -63,6 +64,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -111,6 +113,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
@@ -161,6 +164,7 @@ class Config:
                 "method_type": "SYMMETRIC",
                 "deadline": self.deadline,
                 "deadline_type": self.deadline_type,
+                "base_run_config": "SYMMETRIC_1",
                 "level": 2,
                 "sys_arch": {
                     "nodes": {
