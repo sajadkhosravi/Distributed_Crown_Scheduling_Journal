@@ -3,7 +3,7 @@ class Config:
     deadline_type = "CONST"
 
     data_path = "./data/workflows/SDE/"
-    output_dir = "./output/{TIME}/{ENV_SIZE}/add_edge/{DEADLINE_TYPE}/{DEADLINE}/{ENV}_{METHOD}/{METHOD_TYPE}/"
+    output_dir = "./output/{TIME}/add_edge/{DEADLINE_TYPE}/{DEADLINE}/{ENV}_{METHOD}/{METHOD_TYPE}/"
 
     method = "ILP"
 
