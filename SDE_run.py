@@ -75,7 +75,10 @@ if __name__ == "__main__":
                     preset_deadline = preset_deadlines[run_config["base_run_config"]]
             else:
                 preset_deadline = 0.0
-            runner = Runner(CONFIG, run_config["env"], run_config["deadline"], run_config["deadline_type"])
+            symmetric_level = 1
+            if "SYMMETRIC" in run_config["method_type"]:
+                symmetric_level = run_config["level"]
+            runner = Runner(CONFIG, run_config["env"], run_config["deadline"], run_config["deadline_type"], symmetric_level=symmetric_level)
             runner.initialize_sys_arch(run_config["sys_arch"])
             deadlines = runner.run(run_config, preset_deadline=preset_deadline)
             if deadline_type == "CONST" and run_config["base_run_config"] == run_config["id"]:
