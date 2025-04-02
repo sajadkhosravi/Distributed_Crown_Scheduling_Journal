@@ -3,8 +3,8 @@ from src.optimizer.sast.strictHeuristic import StrictSAST
 CLOUD_ID = 0
 
 class RelaxedSAST(StrictSAST):
-    def __init__(self, task_graph, ecc):
-        super().__init__(task_graph, ecc)
+    def __init__(self, task_graph, ecc, timeout):
+        super().__init__(task_graph, ecc, timeout)
 
 
     def is_assignable(self, node, core_group, task, predecessors_info, required_time, outgoing_channel_slack,

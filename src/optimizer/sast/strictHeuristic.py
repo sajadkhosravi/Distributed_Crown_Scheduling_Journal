@@ -6,7 +6,7 @@ import time
 
 
 class StrictSAST(Optimizer):
-    def __init__(self, task_graph, ecc):
+    def __init__(self, task_graph, ecc, timeout):
         super().__init__(task_graph, ecc)
         self.workload_slack = [[] for _ in range(self.ecc.get_num_nodes())]
         self.outgoing_channel_slack = []
@@ -55,9 +55,6 @@ class StrictSAST(Optimizer):
             last_round_deadline = last_round_results["deadline"]
             for u in range(num_nodes):
                 if u < len(last_round_results["workload_slack"]):
-                    for i in range(len(last_round_results["workload_slack"][u])):
-                        self.workload_slack[u][i] = self.workload_slack[u][i] - last_round_deadline + last_round_results["workload_slack"][u][i]
-
                     self.incoming_channel_slack[u][0] = self.incoming_channel_slack[u][0] - self.ecc.get_node_incoming_links_volume(u, "DEVICE", last_round_deadline) + last_round_results["incoming_channel_slack"][u][0]
                     self.incoming_channel_slack[u][1] = self.incoming_channel_slack[u][1] - self.ecc.get_node_incoming_links_volume(u, "EDGE", last_round_deadline) + last_round_results["incoming_channel_slack"][u][1]
                     self.incoming_channel_slack[u][2] = self.incoming_channel_slack[u][2] - self.ecc.get_node_incoming_links_volume(u, "CLOUD", last_round_deadline) + last_round_results["incoming_channel_slack"][u][2]
@@ -70,8 +67,9 @@ class StrictSAST(Optimizer):
 
             for i in range(len(last_round_results["task_mapping"])):
                 row = last_round_results["task_mapping"].iloc[i]
-                self.task_mapping.loc[len(self.task_mapping)] = [row["Task"], row["Node"], row["Core Group"], row["Frequency"], row["IsMapped"], row["Instance"]]
+                self.task_mapping.loc[len(self.task_mapping)] = [row["Task"], row["Node"], row["Core Group"], len(self.ecc.nodes[row["Node"]].frequencies) - 1, row["IsMapped"], row["Instance"]]
                 self.last_round_mapped_tasks.append(row["Task"])
+                self.workload_slack[row["Node"]][row["Core Group"]-1] = self.workload_slack[row["Node"]][row["Core Group"]-1] - self.ecc.nodes[row["Node"]].get_task_runtime(row["Core Group"], self.task_graph.tasks[row["Task"]].workload, self.task_graph.tasks[row["Task"]].max_width, self.task_graph.tasks[row["Task"]].type, -1)
 
 
     def is_assignable(self, node, core_group, task, predecessors_info, required_time, outgoing_channel_slack,
@@ -320,8 +318,6 @@ class StrictSAST(Optimizer):
 
     def tune_mapping(self):
         for j in range(len(self.task_mapping)):
-            if self.task_mapping.iloc[j]["Task"] in self.last_round_mapped_tasks:
-                continue
             self.task_mapping.loc[j, "node type"] = self.ecc.nodes[self.task_mapping.iloc[j]["Node"]].layer_idx
             previous_mapping = self.task_mapping.iloc[j]
             current_core_group = previous_mapping["Core Group"]
@@ -332,6 +328,14 @@ class StrictSAST(Optimizer):
             node = self.ecc.nodes[previous_mapping["Node"]]
             task = self.task_graph.tasks[previous_mapping["Task"]]
             sorted_group_frequency_list = node.get_required_energy_on_different_groups_and_frequencies(task)
+
+            if self.task_mapping.iloc[j]["Task"] in self.last_round_mapped_tasks:
+                acceptable_groups = []
+                for ik in sorted_group_frequency_list:
+                    ik_arr = ik.split("-")
+                    if int(ik_arr[0]) == current_core_group:
+                        acceptable_groups.append(ik)
+                sorted_group_frequency_list = acceptable_groups
 
             self.unassign(node, current_core_group, task, current_frequency)
             for ik in sorted_group_frequency_list:
@@ -380,6 +384,7 @@ class StrictSAST(Optimizer):
             return {
                 "status": status,
                 "opt_time_df": time_df,
+                "deadline": [self.deadline]
             }
 
         num_nodes = self.ecc.get_num_nodes()
@@ -484,7 +489,8 @@ class StrictSAST(Optimizer):
         time_df = pd.DataFrame({
             "time": [opt_time],
             "status": [status.value],
-            "objective_value": [0.0]
+            "objective_value": [0.0],
+            "deadline": [self.deadline]
         })
 
         task_mapping_output_df.sort_values(by=["task"], inplace=True)
