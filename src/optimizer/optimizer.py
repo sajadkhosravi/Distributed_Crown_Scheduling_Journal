@@ -157,10 +157,10 @@ class Optimizer:
 
             overall_data = result["overall_energy_df"].iloc[0]
             result["overall_energy_df"].loc[0] = [
-                overall_data["base_power"] * level - (level - 1) * cloud.get_base_power(),
+                overall_data["base_power"] * level - (level - 1) * cloud.get_base_power() * self.deadline,
                 overall_data["communication"] * level,
                 overall_data["computation"] * level,
-                overall_data["overall"] * level - (level - 1) * cloud.get_base_power(),
-                round((overall_data["overall"] * level - (level - 1) * cloud.get_base_power())/self.deadline, 3)
+                overall_data["overall"] * level - (level - 1) * cloud.get_base_power() * self.deadline,
+                round((overall_data["overall"] * level)/self.deadline - (level - 1) * cloud.get_base_power(), 3)
             ]
         return result
