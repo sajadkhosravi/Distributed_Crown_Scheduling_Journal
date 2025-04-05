@@ -116,11 +116,13 @@ class StrictECC:
     def get_connected_nodes(self, n_id_list):
         connected_nodes = [[], [], []]
         connected_nodes_dict = {}
+
+        for n_id in n_id_list:
+            connected_nodes_dict[n_id] = set()
+            connected_nodes_dict[n_id].add(n_id)
+
         for u, v in self.network_links:
             if u in n_id_list:
-                if u not in connected_nodes_dict:
-                    connected_nodes_dict[u] = set()
-                    connected_nodes_dict[u].add(u)
                 if self.nodes[u].layer_idx <= self.nodes[v].layer_idx:
                     connected_nodes_dict[u].add(v)
 
