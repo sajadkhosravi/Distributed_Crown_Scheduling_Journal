@@ -59,7 +59,7 @@ class Config:
                     {
                         "task_graph": [
                             {
-                                "path": self.data_path + "graph_ts{ID}_task_sets.graphml",
+                                "path": self.data_path + "{SIZE}Graphs/graph_ts{ID}_{SIZE}_task_sets.graphml",
                                 "instances": 6,
                             }
                         ],

@@ -85,7 +85,7 @@ if __name__ == "__main__":
                     if run_config_copy["base_run_config"] == run_config_copy["id"]:
                         preset_deadline = 0.0
                     else:
-                        preset_deadline = preset_deadlines[run_config_copy["base_run_config"]]
+                        preset_deadline = preset_deadlines["ID_" + str(idx) + "_" + run_config_copy["base_run_config"]]
                 else:
                     preset_deadline = 0.0
                 symmetric_level = 1
@@ -97,4 +97,4 @@ if __name__ == "__main__":
                 runner.initialize_sys_arch(run_config_copy["sys_arch"])
                 deadlines = runner.run(run_config_copy, preset_deadline=preset_deadline)
                 if deadline_type == "CONST" and run_config_copy["base_run_config"] == run_config_copy["id"]:
-                    preset_deadlines[run_config_copy["id"]] = deadlines["deadlines"][0]
+                    preset_deadlines["ID_" + str(idx) + "_" + run_config_copy["id"]] = deadlines["deadlines"][0]
